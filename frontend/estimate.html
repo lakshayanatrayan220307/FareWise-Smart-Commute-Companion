@@ -4,95 +4,154 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Estimate Your Fare | FareWise</title>
-<link rel="stylesheet" href="estimate.css">
+  <link rel="stylesheet" href="estimate.css">
+  <link rel="stylesheet" href="profile.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet"
-href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
-  <!-- Navigation Bar -->
+  <!-- ANIMATED ROAD BACKGROUND (sits behind everything) -->
+  <div class="road-bg" aria-hidden="true">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <path id="roadPath"
+            d="M -150 620 C 150 620, 250 250, 560 300 S 900 760, 1180 640 S 1500 150, 1800 260"
+            fill="none" stroke="#1a1a2e" stroke-width="100" stroke-linecap="round"/>
+      <path d="M -150 620 C 150 620, 250 250, 560 300 S 900 760, 1180 640 S 1500 150, 1800 260"
+            fill="none" stroke="#2b3050" stroke-width="90" stroke-linecap="round"/>
+      <path d="M -150 620 C 150 620, 250 250, 560 300 S 900 760, 1180 640 S 1500 150, 1800 260"
+            fill="none" stroke="#f4a213" stroke-width="3" stroke-dasharray="22 18" opacity="0.85"/>
+
+      <!-- CAR -->
+      <g class="vehicle">
+        <rect x="-34" y="-16" width="68" height="32" rx="10" fill="#e63946"/>
+        <rect x="-16" y="-12" width="26" height="24" rx="5" fill="#ff6b76"/>
+        <rect x="12" y="-11" width="10" height="22" rx="3" fill="#1a1a2e" opacity="0.75"/>
+        <rect x="-26" y="-10" width="8" height="20" rx="3" fill="#1a1a2e" opacity="0.75"/>
+        <rect x="31" y="-13" width="4" height="7" rx="2" fill="#ffe9a8"/>
+        <rect x="31" y="6" width="4" height="7" rx="2" fill="#ffe9a8"/>
+        <animateMotion dur="20s" begin="0s" repeatCount="indefinite" rotate="auto"
+                       calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.45;1">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+
+      <!-- BIKE -->
+      <g class="vehicle">
+        <rect x="-22" y="-2.5" width="44" height="5" rx="2.5" fill="#1a1a2e"/>
+        <rect x="11" y="-12" width="4" height="24" rx="2" fill="#333"/>
+        <ellipse cx="-3" cy="0" rx="11" ry="9" fill="#f4a213"/>
+        <circle cx="4" cy="0" r="6.5" fill="#0f3460"/>
+        <animateMotion dur="20s" begin="7s" repeatCount="indefinite" rotate="auto"
+                       calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.35;1">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+
+      <!-- AUTO -->
+      <g class="vehicle">
+        <rect x="-30" y="-16" width="50" height="32" rx="9" fill="#1a1a2e"/>
+        <rect x="-28" y="-14" width="40" height="28" rx="8" fill="#f4c20d"/>
+        <rect x="13" y="-12" width="5" height="24" rx="2" fill="#1a1a2e" opacity="0.6"/>
+        <rect x="20" y="-4" width="11" height="8" rx="3" fill="#333"/>
+        <animateMotion dur="20s" begin="14s" repeatCount="indefinite" rotate="auto"
+                       calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.55;1">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Navigation Bar (unchanged) -->
   <header>
     <nav class="navbar">
-        <div class="logo">
-          <img src="farewise-logo.png" alt="FareWise Logo">
-          <span>Fare<span class="highlight">Wise</span></span>
-
-            </div>
-        </div>
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="estimate.html" class="active">Estimate Fare</a></li>
-            <li><a href="history.html">Ride History</a></li>
-            <li><a href="tracker.html">Expense Tracker</a></li>
-        </ul>
+      <div class="logo">
+        <img src="farewise-logo.png" alt="FareWise Logo">
+        <span>Fare<span class="highlight">Wise</span></span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="estimate.html" class="active">Estimate Fare</a></li>
+        <li><a href="history.html">Ride History</a></li>
+        <li><a href="tracker.html">Expense Tracker</a></li>
+        <li><a href="login.html" class="login-nav-btn">Login</a></li>
+      </ul>
     </nav>
   </header>
 
-  <!-- Page Header -->
+  <!-- Page Header (unchanged) -->
   <section class="hero">
-      <div class="breadcrumb">Home &rsaquo; <span>Estimate Fare</span></div>
-      <h1>💵 Estimate Your Fare</h1>
-      <p>Enter your trip details to instantly estimate a fair fare and avoid overpaying.</p>
-    </section>
+    <div class="breadcrumb">Home &rsaquo; <span>Estimate Fare</span></div>
+    <h1>💵 Estimate Your Fare</h1>
+    <p>Enter your trip details to instantly estimate a fair fare and avoid overpaying.</p>
+  </section>
 
-  <!-- Estimate Form -->
+  <!-- Estimate (inside the glass box) -->
   <section class="estimate-section">
-    <div class="form-container">
+    <div class="form-container estimate-glass">
+
+      <!-- Login Lock -->
+      <div id="loginLock" class="login-lock" hidden>
+        <div class="login-lock-card">
+          <div class="login-lock-icon">🔐</div>
+          <h2>Login Required</h2>
+          <p>
+            Please login to FareWise to estimate fares,
+            calculate routes and save your rides.
+          </p>
+          <button type="button" class="login-lock-btn"
+                  onclick="window.location.href='login.html'">
+            Login to FareWise
+          </button>
+        </div>
+      </div>
 
       <!-- Vehicle Type -->
       <div class="form-group">
         <label>Vehicle Type</label>
         <div class="vehicle-selector">
-            <div class="vehicle-card active"> 
-                <div class="vehicle-icon">🛺</div>
-                <h3>Auto</h3>
-                <p>Affordable city rides</p>
-            </div>
-            <div class="vehicle-card">
-                <div class="vehicle-icon">🚕</div>
-                <h3>Cab</h3>
-                <p>Comfortable travel</p>
-            </div>
-            <div class="vehicle-card">
-                <div class="vehicle-icon">🏍️</div>
-                <h3>Bike Taxi</h3>
-                <p>Fastest commute</p>
-            </div>
+          <div class="vehicle-card active">
+            <div class="vehicle-icon">🛺</div>
+            <h3>Auto</h3>
+            <p>Affordable city rides</p>
+          </div>
+          <div class="vehicle-card">
+            <div class="vehicle-icon">🚕</div>
+            <h3>Cab</h3>
+            <p>Comfortable travel</p>
+          </div>
+          <div class="vehicle-card">
+            <div class="vehicle-icon">🏍️</div>
+            <h3>Bike Taxi</h3>
+            <p>Fastest commute</p>
+          </div>
         </div>
       </div>
 
-     <!-- Pickup Location -->
-<div class="form-group">
-    <label for="pickup">📍 Pickup Location</label>
+      <!-- Pickup Location -->
+      <div class="form-group">
+        <label for="pickup">📍 Pickup Location</label>
+        <input id="pickup" placeholder="Enter pickup" autocomplete="off">
+        <div id="pickupSuggestions" class="suggestions"></div>
+      </div>
 
-    <input
-    id="pickup"
-    placeholder="Enter pickup">
-    <div id="pickupSuggestions" class="suggestions"></div>
-</div>
+      <!-- Travel Arrow -->
+      <div class="travel-arrow">
+        <div class="arrow-circle">↓</div>
+      </div>
 
-<!-- Travel Arrow -->
-<div class="travel-arrow">
-    <div class="arrow-circle">
-        ↓
-    </div>
-</div>
+      <!-- Destination -->
+      <div class="form-group">
+        <label for="destination">🏁 Destination</label>
+        <input id="destination" placeholder="Enter destination" autocomplete="off">
+        <div id="destinationSuggestions" class="suggestions"></div>
+      </div>
 
-<!-- Destination -->
-<div class="form-group">
-    <label for="destination">🏁 Destination</label>
-
-    <input
-    id="destination"
-    placeholder="Enter pickup">
-    <div id="destinationSuggestions"
-    class="suggestions"></div>
-</div>
-
-<!-- Traffic Level -->
+      <!-- Traffic Level -->
       <div class="form-group">
         <label for="traffic">🚥 Traffic Level</label>
         <select id="traffic">
@@ -103,51 +162,40 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
         </select>
       </div>
 
+      <!-- Map -->
       <div class="map-section">
-    <h2>🗺️ Route Map</h2>
-    <div id="map"></div>
-</div>
+        <h2>🗺️ Route Map</h2>
+        <div id="map"></div>
+      </div>
 
-<!-- Calculate Distance Button -->
-<div class="distance-button-container">
+      <!-- Calculate Distance Button -->
+      <div class="distance-button-container">
+        <button type="button" class="distance-btn" id="calculateDistanceBtn">
+          📍 Calculate Distance
+        </button>
+      </div>
 
-    <button
-        type="button"
-        class="distance-btn"
-        onclick="calculateDistance()">
-        📍 Calculate Distance
-    </button>
-
-</div>
-
-
-<!-- Journey Summary -->
-<div class="journey-summary">
-
-    <h3>🧭 Journey Summary</h3>
-
-    <div class="journey-card">
-
-        <!-- Distance -->
-        <div class="journey-item">
+      <!-- Journey Summary -->
+      <div class="journey-summary">
+        <h3>🧭 Journey Summary</h3>
+        <div class="journey-card">
+          <div class="journey-item">
             <div class="journey-icon">📏</div>
             <span class="journey-label">Distance</span>
             <span id="distanceDisplay">-- km</span>
-        </div>
-        <!-- Time -->
-        <div class="journey-item">
+          </div>
+          <div class="journey-item">
             <div class="journey-icon">⏱</div>
             <span class="journey-label">Estimated Time</span>
             <span id="timeDisplay">-- mins</span>
-        </div>
-        <!-- Traffic -->
-        <div class="journey-item">
+          </div>
+          <div class="journey-item">
             <div class="journey-icon">🚦</div>
             <span class="journey-label">Traffic</span>
             <span id="trafficDisplay">--</span>
+          </div>
         </div>
-    </div>
-</div>
+      </div>
 
       <!-- Time of Day -->
       <div class="form-group">
@@ -162,8 +210,6 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
         </select>
       </div>
 
-      
-
       <!-- Driver Quoted Fare -->
       <div class="form-group">
         <label for="quotedFare">Driver's Quoted Fare (₹) <span class="optional">optional – for overcharge check</span></label>
@@ -171,70 +217,61 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
       </div>
 
       <!-- Submit Button -->
-<button
-    id="calculateFareBtn"
-    type="button"
-    class="estimate-btn">
-    ✨ Calculate Fair Fare
-</button>
+      <button id="calculateFareBtn" type="button" class="estimate-btn">
+        ✨ Calculate Fair Fare
+      </button>
 
+      <!-- Result Section -->
+      <div class="result-container" id="resultContainer" style="display:none;">
 
-    </div>
-
-    <!-- Result Section -->
-     <div class="result-container" id="resultContainer" style="display:none;">
-
-      <!-- Price Range -->
-      <div class="result-card">
-        <h2>💰 Estimated Fair Fare</h2>
-        <div class="price-range">
-          <div class="price-box">
-            <span class="price-label">Minimum</span>
-            <span class="price-value" id="minFare">₹0</span>
+        <div class="result-card">
+          <h2>💰 Estimated Fair Fare</h2>
+          <div class="price-range">
+            <div class="price-box">
+              <span class="price-label">Minimum</span>
+              <span class="price-value" id="minFare">₹0</span>
+            </div>
+            <div class="price-divider">–</div>
+            <div class="price-box">
+              <span class="price-label">Maximum</span>
+              <span class="price-value" id="maxFare">₹0</span>
+            </div>
           </div>
-          <div class="price-divider">–</div>
-          <div class="price-box">
-            <span class="price-label">Maximum</span>
-            <span class="price-value" id="maxFare">₹0</span>
-          </div>
+          <p class="price-note" id="priceNote"></p>
         </div>
-        <p class="price-note" id="priceNote"></p>
+
+        <div class="result-card" id="overchargeCard" style="display:none;">
+          <h2>🛡️ Overcharge Analysis</h2>
+          <div class="overcharge-status" id="overchargeStatus"></div>
+          <p class="overcharge-detail" id="overchargeDetail"></p>
+        </div>
+
+        <div class="result-card tip-card">
+          <h2>🤝 Smart Negotiation Tip</h2>
+          <p id="negotiationTip"></p>
+        </div>
       </div>
 
-      <!-- Overcharge Warning -->
-      <div class="result-card" id="overchargeCard" style="display:none;">
-        <h2>🛡️ Overcharge Analysis</h2>
-        <div class="overcharge-status" id="overchargeStatus"></div>
-        <p class="overcharge-detail" id="overchargeDetail"></p>
-      </div>
-
-      <!-- Negotiation Tip -->
-      <div class="result-card tip-card">
-        <h2>🤝 Smart Negotiation Tip</h2>
-        <p id="negotiationTip"></p>
-      </div>
-     </div>
-
-    </div>
+    </div><!-- /estimate-glass -->
   </section>
 
-<!-- Footer -->
+  <!-- Footer -->
   <footer>
     <div class="footer-logo">
-        <img src="farewise-logo.png" class="footer-img">
-        <h2>FareWise</h2>
+      <img src="farewise-logo.png" class="footer-img" alt="FareWise">
+      <h2>FareWise</h2>
     </div>
-    <p class="footer-tagline">
-        Travel Smart. Pay Fair.
-    </p>
-    <p class="copyright">
-        © 2026 FareWise. All Rights Reserved.
-    </p>
+    <p class="footer-tagline">Travel Smart. Pay Fair.</p>
+    <p class="copyright">© 2026 FareWise. All Rights Reserved.</p>
   </footer>
 
-
-
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="estimate.js"></script>
+  <!-- JavaScript (order matters) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="firebase-init.js"></script>
+  <script src="auth.js"></script>
+  <script src="api.js"></script>
+  <script src="estimate.js"></script>
 </body>
 </html>

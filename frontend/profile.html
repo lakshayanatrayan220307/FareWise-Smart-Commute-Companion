@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile | FareWise</title>
+  <link rel="stylesheet" href="profile-page.css" />
+  <link rel="stylesheet" href="profile.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+
+  <!-- ANIMATED ROAD BACKGROUND: two-way traffic, sidewalks, pedestrians -->
+  <div class="road-bg" aria-hidden="true">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+
+      <defs>
+        <!-- The road centre line (also the track everything follows) -->
+        <path id="roadPath"
+              d="M -150 620 C 150 620, 250 250, 560 300 S 900 760, 1180 640 S 1500 150, 1800 260"
+              fill="none"/>
+
+        <!-- CAR (faces right; colour comes from the "color" attribute) -->
+        <g id="car">
+          <rect x="-34" y="-16" width="68" height="32" rx="10" fill="currentColor"/>
+          <rect x="-16" y="-12" width="26" height="24" rx="5" fill="#fff" fill-opacity="0.28"/>
+          <rect x="12" y="-11" width="10" height="22" rx="3" fill="#1a1a2e" opacity="0.75"/>
+          <rect x="-26" y="-10" width="8" height="20" rx="3" fill="#1a1a2e" opacity="0.75"/>
+          <rect x="31" y="-13" width="4" height="7" rx="2" fill="#ffe9a8"/>
+          <rect x="31" y="6" width="4" height="7" rx="2" fill="#ffe9a8"/>
+        </g>
+
+        <!-- BIKE -->
+        <g id="bike">
+          <rect x="-22" y="-2.5" width="44" height="5" rx="2.5" fill="#1a1a2e"/>
+          <rect x="11" y="-12" width="4" height="24" rx="2" fill="#333"/>
+          <ellipse cx="-3" cy="0" rx="11" ry="9" fill="currentColor"/>
+          <circle cx="4" cy="0" r="6.5" fill="#0f3460"/>
+        </g>
+
+        <!-- AUTO -->
+        <g id="auto">
+          <rect x="-30" y="-16" width="50" height="32" rx="9" fill="#1a1a2e"/>
+          <rect x="-28" y="-14" width="40" height="28" rx="8" fill="currentColor"/>
+          <rect x="13" y="-12" width="5" height="24" rx="2" fill="#1a1a2e" opacity="0.6"/>
+          <rect x="20" y="-4" width="11" height="8" rx="3" fill="#333"/>
+        </g>
+
+        <!-- PERSON (top view: shoulders + head, faces right) -->
+        <g id="person">
+          <ellipse cx="0" cy="0" rx="3" ry="7" fill="currentColor">
+            <animate attributeName="ry" values="7;5.6;7" dur="0.9s" repeatCount="indefinite"/>
+          </ellipse>
+          <circle cx="1" cy="0" r="3.6" fill="#f1c27d" stroke="#1a1a2e" stroke-opacity="0.35" stroke-width="0.8"/>
+        </g>
+      </defs>
+
+      <!-- Sidewalk, road, centre line -->
+      <use href="#roadPath" stroke="#cfd4e6" stroke-width="140" stroke-linecap="round" opacity="0.7"/>
+      <use href="#roadPath" stroke="#1a1a2e" stroke-width="100" stroke-linecap="round"/>
+      <use href="#roadPath" stroke="#2b3050" stroke-width="90"  stroke-linecap="round"/>
+      <use href="#roadPath" stroke="#f4a213" stroke-width="3" stroke-dasharray="22 18" opacity="0.85"/>
+
+      <!-- ======================================================
+           VEHICLES GOING THE OTHER WAY (4, evenly spaced)
+      ====================================================== -->
+      <g class="vehicle">
+        <g transform="translate(0,-20)"><use href="#car" color="#2a9d8f"/></g>
+        <animateMotion dur="32s" begin="-3s" repeatCount="indefinite" rotate="auto-reverse"
+                       calcMode="linear" keyPoints="1;0" keyTimes="0;1"><mpath href="#roadPath"/></animateMotion>
+      </g>
+      <g class="vehicle">
+        <g transform="translate(0,-20)"><use href="#auto" color="#f4c20d"/></g>
+        <animateMotion dur="32s" begin="-11s" repeatCount="indefinite" rotate="auto-reverse"
+                       calcMode="linear" keyPoints="1;0" keyTimes="0;1"><mpath href="#roadPath"/></animateMotion>
+      </g>
+      <g class="vehicle">
+        <g transform="translate(0,-20)"><use href="#bike" color="#e63946"/></g>
+        <animateMotion dur="32s" begin="-19s" repeatCount="indefinite" rotate="auto-reverse"
+                       calcMode="linear" keyPoints="1;0" keyTimes="0;1"><mpath href="#roadPath"/></animateMotion>
+      </g>
+      <g class="vehicle">
+        <g transform="translate(0,-20)"><use href="#car" color="#8d99ae"/></g>
+        <animateMotion dur="32s" begin="-27s" repeatCount="indefinite" rotate="auto-reverse"
+                       calcMode="linear" keyPoints="1;0" keyTimes="0;1"><mpath href="#roadPath"/></animateMotion>
+      </g>
+
+      <!-- ======================================================
+           PICKUP SCENES (vehicle stops, person boards, vehicle leaves)
+           All use a 36s cycle. Each vehicle holds for 6s at its stop.
+      ====================================================== -->
+
+      <!-- Scene A: car, stop at 11% of the road -->
+      <g class="vehicle">
+        <g transform="translate(0,-20)"><use href="#car" color="#e63946"/></g>
+        <animateMotion dur="36s" begin="-1s" repeatCount="indefinite" rotate="auto"
+                       calcMode="linear" keyPoints="0;0.11;0.11;1" keyTimes="0;0.0917;0.2583;1">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+      <g class="person">
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="0 -60;0 -60;0 -40;0 -40"
+                            keyTimes="0;0.2333;0.2889;1" dur="36s" begin="-5.7s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.014;0.2889;0.3028;1"
+                   dur="36s" begin="-5.7s" repeatCount="indefinite"/>
+          <use href="#person" color="#e76f51"/>
+        </g>
+        <animateMotion dur="36s" begin="-5.7s" repeatCount="indefinite" rotate="auto"
+                       calcMode="linear" keyPoints="0.045;0.11;0.11" keyTimes="0;0.2222;1">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+
+      <!-- Scene B: auto, stop at 19% -->
+      <g class="vehicle">
+        <g transform="translate(0,-20)"><use href="#auto" color="#f4c20d"/></g>
+        <animateMotion dur="36s" begin="-12s" repeatCount="indefinite" rotate="auto"
+                       calcMode="linear" keyPoints="0;0.19;0.19;1" keyTimes="0;0.1583;0.325;1">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+      <g class="person">
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="0 -60;0 -60;0 -40;0 -40"
+                            keyTimes="0;0.2333;0.2889;1" dur="36s" begin="-14.3s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.014;0.2889;0.3028;1"
+                   dur="36s" begin="-14.3s" repeatCount="indefinite"/>
+          <use href="#person" color="#264653"/>
+        </g>
+        <animateMotion dur="36s" begin="-14.3s" repeatCount="indefinite" rotate="auto"
+                       calcMode="linear" keyPoints="0.125;0.19;0.19" keyTimes="0;0.2222;1">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+
+      <!-- Scene C: bike, stop at 77% -->
+      <g class="vehicle">
+        <g transform="translate(0,-20)"><use href="#bike" color="#f4a213"/></g>
+        <animateMotion dur="36s" begin="-20s" repeatCount="indefinite" rotate="auto"
+                       calcMode="linear" keyPoints="0;0.77;0.77;1" keyTimes="0;0.6417;0.8083;1">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+      <g class="person">
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="0 -60;0 -60;0 -40;0 -40"
+                            keyTimes="0;0.2333;0.2889;1" dur="36s" begin="-4.9s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.014;0.2889;0.3028;1"
+                   dur="36s" begin="-4.9s" repeatCount="indefinite"/>
+          <use href="#person" color="#2a9d8f"/>
+        </g>
+        <animateMotion dur="36s" begin="-4.9s" repeatCount="indefinite" rotate="auto"
+                       calcMode="linear" keyPoints="0.705;0.77;0.77" keyTimes="0;0.2222;1">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+
+      <!-- Scene D: car, stop at 85% -->
+      <g class="vehicle">
+        <g transform="translate(0,-20)"><use href="#car" color="#4361ee"/></g>
+        <animateMotion dur="36s" begin="-7s" repeatCount="indefinite" rotate="auto"
+                       calcMode="linear" keyPoints="0;0.85;0.85;1" keyTimes="0;0.7083;0.875;1">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+      <g class="person">
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="0 -60;0 -60;0 -40;0 -40"
+                            keyTimes="0;0.2333;0.2889;1" dur="36s" begin="-25.5s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.014;0.2889;0.3028;1"
+                   dur="36s" begin="-25.5s" repeatCount="indefinite"/>
+          <use href="#person" color="#6a4c93"/>
+        </g>
+        <animateMotion dur="36s" begin="-25.5s" repeatCount="indefinite" rotate="auto"
+                       calcMode="linear" keyPoints="0.785;0.85;0.85" keyTimes="0;0.2222;1">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+
+      <!-- ======================================================
+           PEDESTRIANS WALKING ALONG THE SIDEWALKS (6)
+      ====================================================== -->
+      <!-- one side, walking forward -->
+      <g class="person">
+        <g transform="translate(0,60)"><use href="#person" color="#e9c46a"/></g>
+        <animateMotion dur="120s" begin="-10s" repeatCount="indefinite" rotate="auto" calcMode="linear">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+      <g class="person">
+        <g transform="translate(0,60)"><use href="#person" color="#1d3557"/></g>
+        <animateMotion dur="120s" begin="-50s" repeatCount="indefinite" rotate="auto" calcMode="linear">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+      <g class="person">
+        <g transform="translate(0,60)"><use href="#person" color="#e76f51"/></g>
+        <animateMotion dur="120s" begin="-90s" repeatCount="indefinite" rotate="auto" calcMode="linear">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+
+      <!-- other side, walking back -->
+      <g class="person">
+        <g transform="translate(0,60)"><use href="#person" color="#2a9d8f"/></g>
+        <animateMotion dur="130s" begin="-20s" repeatCount="indefinite" rotate="auto-reverse"
+                       calcMode="linear" keyPoints="1;0" keyTimes="0;1"><mpath href="#roadPath"/></animateMotion>
+      </g>
+      <g class="person">
+        <g transform="translate(0,60)"><use href="#person" color="#6a4c93"/></g>
+        <animateMotion dur="130s" begin="-65s" repeatCount="indefinite" rotate="auto-reverse"
+                       calcMode="linear" keyPoints="1;0" keyTimes="0;1"><mpath href="#roadPath"/></animateMotion>
+      </g>
+      <g class="person">
+        <g transform="translate(0,60)"><use href="#person" color="#264653"/></g>
+        <animateMotion dur="130s" begin="-110s" repeatCount="indefinite" rotate="auto-reverse"
+                       calcMode="linear" keyPoints="1;0" keyTimes="0;1"><mpath href="#roadPath"/></animateMotion>
+      </g>
+
+    </svg>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <img src="farewise-logo.png" alt="FareWise Logo" width="120px" />
+        <span>Fare<span class="highlight">Wise</span></span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="estimate.html">Estimate Fare</a></li>
+        <li><a href="history.html">Ride History</a></li>
+        <li><a href="tracker.html">Expense Tracker</a></li>
+        <li><a href="login.html" class="login-nav-btn">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="breadcrumb">Home &rsaquo; <span>My Profile</span></div>
+    <h1>👤 My Profile</h1>
+    <p>Manage your photo, personal details and account settings.</p>
+  </section>
+
+  <!-- Main -->
+  <section class="pf-section">
+    <div class="pf-glass">
+
+      <!-- Login lock -->
+      <div id="loginLock" class="login-lock" hidden>
+        <div class="login-lock-card">
+          <div class="login-lock-icon">🔐</div>
+          <h2>Login Required</h2>
+          <p>Please login to FareWise to view and edit your profile.</p>
+          <button type="button" class="login-lock-btn"
+                  onclick="window.location.href='login.html'">
+            Login to FareWise
+          </button>
+        </div>
+      </div>
+
+      <!-- Protected content -->
+      <div id="protectedContent" hidden>
+
+        <div class="pf-loading" id="pfLoading">
+          <i class="fa-solid fa-spinner fa-spin"></i>
+          Loading your profile… (the server may take a few seconds to wake up)
+        </div>
+
+        <!-- Identity -->
+        <section class="pf-card pf-identity">
+          <div class="pf-avatar-wrap">
+            <div class="pf-avatar">
+              <img id="pfAvatarImg" alt="Profile photo" referrerpolicy="no-referrer" hidden />
+              <span id="pfAvatarFallback" class="pf-avatar-fallback">👤</span>
+            </div>
+            <button type="button" class="pf-avatar-edit" id="pfCameraBtn"
+                    aria-label="Change profile photo">
+              <i class="fa-solid fa-camera"></i>
+            </button>
+            <input type="file" id="pfPhotoInput" accept="image/*" hidden />
+          </div>
+
+          <div class="pf-identity-info">
+            <h2 id="pfDisplayName">FareWise User</h2>
+            <p class="pf-identity-contact" id="pfDisplayContact"></p>
+            <div class="pf-badges">
+              <span class="pf-badge" id="pfMethodBadge"></span>
+              <span class="pf-badge pf-badge-soft" id="pfSinceBadge"></span>
+            </div>
+            <div class="pf-photo-actions">
+              <button type="button" class="pf-btn pf-btn-primary pf-btn-sm" id="pfUploadBtn">
+                <i class="fa-solid fa-camera"></i> Change photo
+              </button>
+              <button type="button" class="pf-btn pf-btn-outline pf-btn-sm" id="pfRemovePhotoBtn" hidden>
+                <i class="fa-solid fa-trash"></i> Remove photo
+              </button>
+            </div>
+            <p class="pf-hint">JPG or PNG. We crop and resize it to a small square automatically.</p>
+          </div>
+        </section>
+
+        <!-- Ride summary -->
+        <section class="pf-stats">
+          <div class="pf-stat">
+            <div class="pf-stat-icon blue">🚖</div>
+            <div>
+              <div class="pf-stat-value" id="pfStatRides">--</div>
+              <div class="pf-stat-label">Total Rides</div>
+            </div>
+          </div>
+          <div class="pf-stat">
+            <div class="pf-stat-icon orange">💰</div>
+            <div>
+              <div class="pf-stat-value" id="pfStatSpent">--</div>
+              <div class="pf-stat-label">Total Spent</div>
+            </div>
+          </div>
+          <div class="pf-stat">
+            <div class="pf-stat-icon green">🎉</div>
+            <div>
+              <div class="pf-stat-value" id="pfStatSaved">--</div>
+              <div class="pf-stat-label">Money Saved</div>
+            </div>
+          </div>
+          <div class="pf-stat">
+            <div class="pf-stat-icon purple">🏆</div>
+            <div>
+              <div class="pf-stat-value" id="pfStatVehicle">--</div>
+              <div class="pf-stat-label">Favourite Vehicle</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Details form -->
+        <form id="pfForm" novalidate>
+
+          <section class="pf-card">
+            <h3 class="pf-card-title"><i class="fa-solid fa-user"></i> Personal Information</h3>
+            <div class="pf-grid">
+              <div class="pf-field">
+                <label for="pfName">Full Name</label>
+                <input type="text" id="pfName" maxlength="60" placeholder="Enter your full name" />
+              </div>
+              <div class="pf-field">
+                <label for="pfGender">Gender <span class="pf-optional">(optional)</span></label>
+                <select id="pfGender">
+                  <option value="">Select</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+              </div>
+              <div class="pf-field">
+                <label for="pfEmail">Email</label>
+                <input type="email" id="pfEmail" readonly />
+                <p class="pf-field-hint" id="pfEmailHint"></p>
+              </div>
+              <div class="pf-field">
+                <label for="pfPhone">Phone Number <span class="pf-optional" id="pfPhoneOptional">(optional)</span></label>
+                <input type="tel" id="pfPhone" maxlength="20" placeholder="e.g. +91 98765 43210" />
+                <p class="pf-field-hint" id="pfPhoneHint"></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="pf-card">
+            <h3 class="pf-card-title"><i class="fa-solid fa-house"></i> Home Address <span class="pf-optional">(optional)</span></h3>
+            <div class="pf-field">
+              <label for="pfHome">Home area or address</label>
+              <textarea id="pfHome" rows="2" maxlength="200"
+                        placeholder="e.g. Tambaram, Chennai"></textarea>
+            </div>
+          </section>
+
+          <section class="pf-card">
+            <h3 class="pf-card-title"><i class="fa-solid fa-shield-heart"></i> Emergency Contact <span class="pf-optional">(optional)</span></h3>
+            <p class="pf-card-desc">Someone we can show as your safety contact for travel.</p>
+            <div class="pf-grid pf-grid-3">
+              <div class="pf-field">
+                <label for="pfEmName">Contact Name</label>
+                <input type="text" id="pfEmName" maxlength="60" placeholder="Full name" />
+              </div>
+              <div class="pf-field">
+                <label for="pfEmPhone">Contact Phone</label>
+                <input type="tel" id="pfEmPhone" maxlength="20" placeholder="e.g. +91 98765 43210" />
+              </div>
+              <div class="pf-field">
+                <label for="pfEmRelation">Relationship</label>
+                <input type="text" id="pfEmRelation" maxlength="30" list="pfRelations" placeholder="e.g. Parent" />
+                <datalist id="pfRelations">
+                  <option value="Parent"></option>
+                  <option value="Spouse"></option>
+                  <option value="Sibling"></option>
+                  <option value="Friend"></option>
+                  <option value="Guardian"></option>
+                </datalist>
+              </div>
+            </div>
+          </section>
+
+          <div class="pf-save-row">
+            <span class="pf-form-msg" id="pfFormMsg"></span>
+            <button type="submit" class="pf-btn pf-btn-primary" id="pfSaveBtn">
+              <i class="fa-solid fa-floppy-disk"></i> Save Changes
+            </button>
+          </div>
+        </form>
+
+        <!-- Account actions -->
+        <section class="pf-card">
+          <h3 class="pf-card-title"><i class="fa-solid fa-gear"></i> Account</h3>
+
+          <div class="pf-row">
+            <div>
+              <h4>Password</h4>
+              <p id="pfPasswordDesc">Change the password you use to sign in.</p>
+            </div>
+            <button type="button" class="pf-btn pf-btn-outline" id="pfPwToggleBtn">
+              <i class="fa-solid fa-key"></i> Change password
+            </button>
+          </div>
+
+          <form id="pfPwForm" class="pf-pw-form" hidden novalidate>
+            <div class="pf-grid pf-grid-3">
+              <div class="pf-field">
+                <label for="pwCurrent">Current password</label>
+                <input type="password" id="pwCurrent" autocomplete="current-password" />
+              </div>
+              <div class="pf-field">
+                <label for="pwNew">New password</label>
+                <input type="password" id="pwNew" autocomplete="new-password" />
+              </div>
+              <div class="pf-field">
+                <label for="pwConfirm">Confirm new password</label>
+                <input type="password" id="pwConfirm" autocomplete="new-password" />
+              </div>
+            </div>
+            <div class="pf-pw-actions">
+              <span class="pf-form-msg" id="pwMsg"></span>
+              <button type="button" class="pf-btn pf-btn-outline pf-btn-sm" id="pwCancelBtn">Cancel</button>
+              <button type="submit" class="pf-btn pf-btn-primary pf-btn-sm" id="pwSubmitBtn">Update password</button>
+            </div>
+          </form>
+
+          <div class="pf-row">
+            <div>
+              <h4>Log out</h4>
+              <p>Sign out of FareWise on this device.</p>
+            </div>
+            <button type="button" class="pf-btn pf-btn-outline" id="pfLogoutBtn">
+              <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+          </div>
+
+          <div class="pf-row">
+            <div>
+              <h4>Clear ride history</h4>
+              <p>Delete all your saved rides. Your profile and account stay.</p>
+            </div>
+            <button type="button" class="pf-btn pf-btn-danger-outline" id="pfClearBtn">
+              <i class="fa-solid fa-broom"></i> Clear history
+            </button>
+          </div>
+
+          <div class="pf-row pf-row-danger">
+            <div>
+              <h4>Delete account</h4>
+              <p>Permanently delete your account, profile, photo and all rides. This can't be undone.</p>
+            </div>
+            <button type="button" class="pf-btn pf-btn-danger-solid" id="pfDeleteBtn">
+              <i class="fa-solid fa-user-xmark"></i> Delete account
+            </button>
+          </div>
+        </section>
+
+      </div><!-- /protectedContent -->
+    </div><!-- /pf-glass -->
+  </section>
+
+  <!-- Confirm modal -->
+  <div class="pf-modal" id="pfModal" hidden>
+    <div class="pf-modal-card" role="dialog" aria-modal="true" aria-labelledby="pfModalTitle">
+      <h3 id="pfModalTitle"></h3>
+      <p id="pfModalText"></p>
+      <div class="pf-field" id="pfModalInputWrap" hidden>
+        <label for="pfModalInput">Type <strong>DELETE</strong> to confirm</label>
+        <input type="text" id="pfModalInput" autocomplete="off" />
+      </div>
+      <div class="pf-modal-actions">
+        <button type="button" class="pf-btn pf-btn-outline" id="pfModalCancel">Cancel</button>
+        <button type="button" class="pf-btn pf-btn-primary" id="pfModalOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="pf-toast" id="pfToast" role="status" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">
+      <img src="farewise-logo.png" class="footer-img" alt="FareWise" />
+      <h2>FareWise</h2>
+    </div>
+    <p class="footer-tagline">Travel Smart. Pay Fair.</p>
+    <p class="copyright">© 2026 FareWise. All Rights Reserved.</p>
+  </footer>
+
+  <!-- JavaScript (order matters) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="firebase-init.js"></script>
+  <script src="auth.js"></script>
+  <script src="api.js"></script>
+  <script src="profile.js"></script>
+
+</body>
+</html>

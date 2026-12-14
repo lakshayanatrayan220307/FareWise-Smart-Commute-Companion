@@ -4,27 +4,86 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Ride History – FareWise</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+  >
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="history.css" />
+  <link rel="stylesheet" href="profile.css">
 </head>
 <body>
 
-  <!-- Navigation -->
+  <!-- ANIMATED ROAD BACKGROUND (sits behind everything) -->
+  <div class="road-bg" aria-hidden="true">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+
+      <!-- Road -->
+      <path id="roadPath"
+            d="M -150 620 C 150 620, 250 250, 560 300 S 900 760, 1180 640 S 1500 150, 1800 260"
+            fill="none" stroke="#1a1a2e" stroke-width="100" stroke-linecap="round"/>
+      <path d="M -150 620 C 150 620, 250 250, 560 300 S 900 760, 1180 640 S 1500 150, 1800 260"
+            fill="none" stroke="#2b3050" stroke-width="90" stroke-linecap="round"/>
+      <path d="M -150 620 C 150 620, 250 250, 560 300 S 900 760, 1180 640 S 1500 150, 1800 260"
+            fill="none" stroke="#f4a213" stroke-width="3" stroke-dasharray="22 18" opacity="0.85"/>
+
+      <!-- CAR -->
+      <g class="vehicle">
+        <rect x="-34" y="-16" width="68" height="32" rx="10" fill="#e63946"/>
+        <rect x="-16" y="-12" width="26" height="24" rx="5" fill="#ff6b76"/>
+        <rect x="12" y="-11" width="10" height="22" rx="3" fill="#1a1a2e" opacity="0.75"/>
+        <rect x="-26" y="-10" width="8" height="20" rx="3" fill="#1a1a2e" opacity="0.75"/>
+        <rect x="31" y="-13" width="4" height="7" rx="2" fill="#ffe9a8"/>
+        <rect x="31" y="6" width="4" height="7" rx="2" fill="#ffe9a8"/>
+        <animateMotion dur="20s" begin="0s" repeatCount="indefinite" rotate="auto"
+                       calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.45;1">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+
+      <!-- BIKE -->
+      <g class="vehicle">
+        <rect x="-22" y="-2.5" width="44" height="5" rx="2.5" fill="#1a1a2e"/>
+        <rect x="11" y="-12" width="4" height="24" rx="2" fill="#333"/>
+        <ellipse cx="-3" cy="0" rx="11" ry="9" fill="#f4a213"/>
+        <circle cx="4" cy="0" r="6.5" fill="#0f3460"/>
+        <animateMotion dur="20s" begin="7s" repeatCount="indefinite" rotate="auto"
+                       calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.35;1">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+
+      <!-- AUTO -->
+      <g class="vehicle">
+        <rect x="-30" y="-16" width="50" height="32" rx="9" fill="#1a1a2e"/>
+        <rect x="-28" y="-14" width="40" height="28" rx="8" fill="#f4c20d"/>
+        <rect x="13" y="-12" width="5" height="24" rx="2" fill="#1a1a2e" opacity="0.6"/>
+        <rect x="20" y="-4" width="11" height="8" rx="3" fill="#333"/>
+        <animateMotion dur="20s" begin="14s" repeatCount="indefinite" rotate="auto"
+                       calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.55;1">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+
+    </svg>
+  </div>
+
+  <!-- Navigation (unchanged) -->
   <nav>
     <div class="logo">
-    <img src="farewise-logo.png" alt="FareWise Logo" class="nav-logo">
-                <span>Fare<span class="highlight">Wise</span></span>
-
-</div>
-    <ul>
+      <img src="farewise-logo.png" alt="FareWise Logo" class="nav-logo">
+      <span>Fare<span class="highlight">Wise</span></span>
+    </div>
+    <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="estimate.html">Estimate Fare</a></li>
       <li><a href="history.html" class="active">Ride History</a></li>
       <li><a href="tracker.html">Expense Tracker</a></li>
+      <li><a href="login.html" class="login-nav-btn">Login</a></li>
     </ul>
   </nav>
 
-  <!-- Page Header -->
+  <!-- Page Header (unchanged) -->
   <div class="page-header">
     <div class="page-header-inner">
       <div class="breadcrumb">Home &rsaquo; <span>Ride History</span></div>
@@ -33,93 +92,156 @@
     </div>
   </div>
 
-  <main>
+  <!-- Main Content (inside the glass box) -->
+  <section class="history-section">
+    <div class="form-container history-glass">
 
-    <!-- Stats -->
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-icon blue">🚗</div>
-        <div class="stat-info">
-          <div class="stat-value" id="totalRides">0</div>
-<div class="stat-label">Total Rides</div>
+      <!-- Login Lock Screen -->
+      <div id="loginLock" class="login-lock" hidden>
+        <div class="login-lock-card">
+          <div class="login-lock-icon">🔐</div>
+          <h2>Login Required</h2>
+          <p>
+            Please login to FareWise to estimate fares,
+            calculate routes and save your rides.
+          </p>
+          <button
+            type="button"
+            class="login-lock-btn"
+            onclick="window.location.href='login.html'">
+            Login to FareWise
+          </button>
         </div>
       </div>
-      <div class="stat-card">
-        <div class="stat-icon orange">💰</div>
-        <div class="stat-info">
-          <div class="stat-value" id="moneySaved">₹0</div>
-<div class="stat-label">Money Saved</div>
+
+      <!-- Protected Content -->
+      <div id="protectedContent" hidden>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon blue">🚗</div>
+            <div class="stat-info">
+              <div class="stat-value" id="totalRides">0</div>
+              <div class="stat-label">Total Rides</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon orange">💰</div>
+            <div class="stat-info">
+              <div class="stat-value" id="moneySaved">₹0</div>
+              <div class="stat-label">Money Saved</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">📊</div>
+            <div class="stat-info">
+              <div class="stat-value" id="averageFare">₹0</div>
+              <div class="stat-label">Average Fare</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon purple">🏍️</div>
+            <div class="stat-info">
+              <div class="stat-value" id="favoriteVehicle">--</div>
+              <div class="stat-label">Favourite Vehicle</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-bar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Search by location or vehicle..." />
+          </div>
+          <select class="filter-select" id="vehicleFilter">
+            <option value="all">All Vehicles</option>
+            <option value="auto">🛺 Auto Rickshaw</option>
+            <option value="cab">🚕 Cab</option>
+            <option value="bike">🏍️ Bike Taxi</option>
+          </select>
+          <select class="filter-select" id="sortFilter">
+            <option value="newest">Sort: Newest First</option>
+            <option value="oldest">Sort: Oldest First</option>
+            <option value="fare-high">Sort: Fare High–Low</option>
+            <option value="fare-low">Sort: Fare Low–High</option>
+          </select>
+          <span class="results-count" id="resultsCount">Showing 0 rides</span>
+        </div>
+
+        <!-- Rides Grid -->
+        <div class="rides-grid" id="ridesGrid"></div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">🛺</div>
+          <h3>No Ride History Yet</h3>
+          <p>
+            Your estimated rides will automatically appear here after you calculate your first fare.
+          </p>
+          <a href="estimate.html" class="btn-primary">
+            Estimate Your First Fare
+          </a>
+        </div>
+
+      </div><!-- /protectedContent -->
+    </div><!-- /history-glass -->
+  </section>
+
+  <!-- Ride details popup -->
+  <div class="ride-modal" id="rideModal" hidden>
+    <div class="ride-modal-card" role="dialog" aria-modal="true" aria-labelledby="rmTitle">
+      <button type="button" class="ride-modal-close" id="rmClose" aria-label="Close">&times;</button>
+      <div class="rm-head">
+        <div class="rm-icon" id="rmIcon">🛺</div>
+        <div>
+          <h3 id="rmTitle">Ride Details</h3>
+          <p id="rmDate"></p>
         </div>
       </div>
-      <div class="stat-card">
-    <div class="stat-icon green">📊</div>
-    <div class="stat-info">
-        <div class="stat-value" id="averageFare">₹0</div>
-        <div class="stat-label">Average Fare</div>
-    </div>
-</div>
-      <div class="stat-card">
-        <div class="stat-icon purple">🏍️</div>
-        <div class="stat-info">
-         <div class="stat-value" id="favoriteVehicle">--</div>
-          <div class="stat-label">Favourite Vehicle</div>
+
+      <div class="rm-route">
+        <div class="rm-point"><span class="route-dot from"></span>
+          <div><small>PICKUP</small><strong id="rmFrom"></strong></div>
+        </div>
+        <div class="route-line"></div>
+        <div class="rm-point"><span class="route-dot to"></span>
+          <div><small>DROP</small><strong id="rmTo"></strong></div>
         </div>
       </div>
-    </div>
 
-    <!-- Filters -->
-    <div class="filters-bar">
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="Search by location or vehicle..." oninput="filterRides()" />
+      <div class="rm-grid">
+        <div><small>Distance</small><strong id="rmDistance"></strong></div>
+        <div><small>Duration</small><strong id="rmDuration"></strong></div>
+        <div><small>Estimated Fare</small><strong id="rmFare"></strong></div>
+        <div><small>Quoted Fare</small><strong id="rmQuoted"></strong></div>
       </div>
-      <select class="filter-select" id="vehicleFilter" onchange="filterRides()">
-        <option value="all">All Vehicles</option>
-        <option value="auto">🛺 Auto Rickshaw</option>
-        <option value="cab">🚕 Cab</option>
-        <option value="bike">🏍️ Bike Taxi</option>
-      </select>
-      <select class="filter-select" id="sortFilter" onchange="filterRides()">
-        <option value="newest">Sort: Newest First</option>
-        <option value="oldest">Sort: Oldest First</option>
-        <option value="fare-high">Sort: Fare High–Low</option>
-        <option value="fare-low">Sort: Fare Low–High</option>
-      </select>
-      <span class="results-count" id="resultsCount">
-Showing 0 rides
-</span>
+
+      <div class="rm-status" id="rmStatus"></div>
     </div>
-
-    <!-- Rides Grid -->
-    <div class="rides-grid" id="ridesGrid"></div>
-
-    <!-- Empty State -->
-    <div class="empty-state" id="emptyState">
-    <div class="empty-icon">🛺</div>
-    <h3>No Ride History Yet</h3>
-    <p>
-        Your estimated rides will automatically appear here after you calculate your first fare.
-    </p>
-    <a href="estimate.html" class="btn-primary">
-    Estimate Your First Fare
-    </a>
-</div>
-
-  </main>
+  </div>
 
   <!-- Footer -->
   <footer>
     <div class="footer-logo">
-        <img src="farewise-logo.png" class="footer-img">
-        <h2>FareWise</h2>
+      <img src="farewise-logo.png" class="footer-img" alt="FareWise">
+      <h2>FareWise</h2>
     </div>
     <p class="footer-tagline">
-        Travel Smart. Pay Fair.
+      Travel Smart. Pay Fair.
     </p>
     <p class="copyright">
-        © 2026 FareWise. All Rights Reserved.
+      © 2026 FareWise. All Rights Reserved.
     </p>
   </footer>
+
+  <!-- JavaScript (order matters) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="firebase-init.js"></script>
+  <script src="auth.js"></script>
+  <script src="api.js"></script>
   <script src="history.js"></script>
 
 </body>

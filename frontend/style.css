@@ -412,3 +412,173 @@ margin-top:100px;
 html {
     scroll-behavior: smooth;
 }
+/* =========================
+   LOGIN NAVIGATION BUTTON
+========================= */
+
+.login-nav-btn {
+    background: #f4a213 !important;
+    color: #1a1a2e !important;
+    font-weight: 600 !important;
+    border-radius: 10px;
+    padding: 10px 20px !important;
+    margin-left: 5px;
+}
+
+.login-nav-btn:hover {
+    background: #ffb52c !important;
+    color: #1a1a2e !important;
+    transform: translateY(-2px);
+}
+/* ==========================================================
+                    PROFILE NAVIGATION
+========================================================== */
+.profile-nav-btn {
+    width: 46px;
+    height: 46px;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #f9a311 !important;
+    color: #111827 !important;
+    cursor: pointer;
+    text-decoration: none;
+}
+/* Profile image in navbar */
+.navbar-profile-image {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+}
+/* ==========================================================
+                    PROFILE DROPDOWN
+========================================================== */
+.profile-dropdown {
+    display: none;
+    position: absolute;
+    top: 55px;
+    right: 0;
+    width: 280px;
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    z-index: 1000;
+}
+/* Show dropdown */
+.profile-dropdown.show {
+    display: block;
+}
+/* ==========================================================
+                    PROFILE HEADER
+========================================================== */
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 15px;
+}
+/* Google profile picture */
+.dropdown-profile-image {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+/* Fallback icon */
+.dropdown-profile-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #fff2d8;
+    color: #f9a311;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+/* User details */
+.profile-details {
+    min-width: 0;
+    flex: 1;
+}
+.profile-details h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #111827;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.profile-details p {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #6b7280;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+/* ==========================================================
+                    DIVIDER
+========================================================== */
+.profile-divider {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 5px 0 10px;
+}
+/* ==========================================================
+                    MENU ITEMS
+========================================================== */
+.profile-menu-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 10px;
+    border: none;
+    background: transparent;
+    border-radius: 9px;
+    text-decoration: none;
+    color: #1f2937;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+.profile-menu-item:hover {
+    background: #fff5df;
+    color: #f59e0b;
+}
+.profile-menu-item i {
+    width: 20px;
+    text-align: center;
+}
+/* Logout */
+.logout-item {
+    color: #dc2626;
+    margin-top: 3px;
+}
+.logout-item:hover {
+    background: #fef2f2;
+    color: #dc2626;
+}
+/* ==========================================================
+                    ANIMATION
+========================================================== */
+@keyframes profileDropdownAnimation {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

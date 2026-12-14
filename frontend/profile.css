@@ -1,0 +1,239 @@
+/* ==========================================================
+                FAREWISE PROFILE NAVIGATION
+========================================================== */
+/* Profile button */
+.profile-nav-btn {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+    background: #f9a311 !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    cursor: pointer;
+}
+/* Google profile picture inside navbar */
+.profile-nav-btn .navbar-profile-image {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    display: block !important;
+}
+/* ==========================================================
+                    PROFILE DROPDOWN
+========================================================== */
+.profile-dropdown {
+    position: absolute !important;
+    /* Place it BELOW the navbar */
+    top: calc(100% + 10px) !important;
+    right: 0 !important;
+    width: 300px !important;
+    background: #ffffff !important;
+    border-radius: 16px !important;
+    border: 1px solid #e5e7eb !important;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.20) !important;
+    padding: 16px !important;
+    z-index: 99999 !important;
+    display: none !important;
+    box-sizing: border-box !important;
+}
+/* Show dropdown */
+.profile-dropdown.show {
+    display: block !important;
+}
+/* ==========================================================
+                    PROFILE HEADER
+========================================================== */
+.profile-dropdown .profile-header {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 4px !important;
+    margin: 0 !important;
+}
+/* Profile image inside dropdown */
+.profile-dropdown .dropdown-profile-image {
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px !important;
+    min-height: 52px !important;
+    max-width: 52px !important;
+    max-height: 52px !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    display: block !important;
+}
+/* Fallback profile icon */
+.profile-dropdown .dropdown-profile-icon {
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px !important;
+    min-height: 52px !important;
+    border-radius: 50% !important;
+    background: #fff2d8 !important;
+    color: #f9a311 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 21px !important;
+}
+/* ==========================================================
+                    USER DETAILS
+========================================================== */
+.profile-dropdown .profile-details {
+    flex: 1 !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+}
+.profile-dropdown .profile-details h3 {
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #111827 !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+.profile-dropdown .profile-details p {
+    margin: 4px 0 0 !important;
+    padding: 0 !important;
+    color: #6b7280 !important;
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+/* ==========================================================
+                    DIVIDER
+========================================================== */
+.profile-dropdown .profile-divider {
+    width: 100% !important;
+    height: 1px !important;
+    background: #e5e7eb !important;
+    margin: 14px 0 10px !important;
+}
+/* ==========================================================
+                    MENU ITEMS
+========================================================== */
+.profile-dropdown .profile-menu-item {
+    width: 100% !important;
+    min-height: 42px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 10px 12px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    border: none !important;
+    border-radius: 9px !important;
+    background: transparent !important;
+    color: #1f2937 !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    text-align: left !important;
+}
+/* Hover */
+.profile-dropdown .profile-menu-item:hover {
+    background: #fff5df !important;
+    color: #f59e0b !important;
+    text-decoration: none !important;
+}
+/* Icons */
+.profile-dropdown .profile-menu-item i {
+    width: 20px !important;
+    text-align: center !important;
+    font-size: 15px !important;
+}
+/* ==========================================================
+                        LOGOUT
+========================================================== */
+.profile-dropdown .logout-item {
+    color: #dc2626 !important;
+    margin-top: 4px !important;
+}
+.profile-dropdown .logout-item:hover {
+    background: #fef2f2 !important;
+    color: #dc2626 !important;
+}
+
+
+/* =========================================
+   FAREWISE - PROFILE BUTTON FIX
+========================================= */
+
+.nav-links .login-nav-btn.profile-nav-btn {
+    width: 46px !important;
+    height: 46px !important;
+    min-width: 46px !important;
+    max-width: 46px !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border-radius: 50% !important;
+    overflow: hidden !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    background: #f9a311 !important;
+    color: white !important;
+
+    border: none !important;
+    box-shadow: none !important;
+
+    line-height: 1 !important;
+    text-decoration: none !important;
+}
+
+/* Remove the old rectangular Login button appearance */
+.nav-links .login-nav-btn.profile-nav-btn:hover {
+    border-radius: 50% !important;
+    transform: scale(1.05);
+}
+
+/* Google profile image */
+.nav-links .profile-nav-btn .navbar-profile-image {
+    width: 100% !important;
+    height: 100% !important;
+
+    min-width: 0 !important;
+    min-height: 0 !important;
+
+    object-fit: cover !important;
+    border-radius: 50% !important;
+
+    display: block !important;
+}
+
+
+/* Keep the profile dropdown attached to the navbar */
+
+nav {
+    position: relative;
+}
+
+.profile-dropdown {
+    top: calc(100% + 10px) !important;
+    right: 20px !important;
+    left: auto !important;
+
+    position: absolute !important;
+    z-index: 99999 !important;
+}

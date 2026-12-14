@@ -1,0 +1,215 @@
+/* ==========================================================
+                FAREWISE HOME PAGE BACKGROUND
+   Loaded after style.css, so it only adds or overrides.
+========================================================== */
+:root {
+  /* Glass settings: lower the alpha to see the vehicles more */
+  --glass-bg: rgba(255,255,255,0.55);
+}
+
+/* ---------- road behind the page ---------- */
+.road-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at top left, rgba(244,162,19,0.10), transparent 35%),
+    linear-gradient(135deg, #f8f9ff 0%, #ffffff 50%, #f3f6ff 100%);
+}
+.road-bg svg { width: 100%; height: 100%; display: block; }
+
+/* ---------- hero + skyline ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 170px;      /* room for the skyline */
+}
+.hero > h1,
+.hero > h2,
+.hero > p,
+.hero > .hero-buttons {
+  position: relative;
+  z-index: 2;                 /* text stays above the skyline */
+}
+
+.skyline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 150px;
+  z-index: 1;
+  pointer-events: none;
+}
+.skyline svg { width: 100%; height: 100%; display: block; }
+
+/* ---------- glass box for everything under the hero ---------- */
+.home-glass {
+  width: calc(100% - 60px);
+  max-width: 1240px;
+  margin: 50px auto 0;
+  padding: 50px 36px 20px;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  backdrop-filter: blur(10px) saturate(160%);
+  border: 1px solid rgba(255,255,255,0.6);
+  border-radius: 24px;
+  box-shadow:
+    0 20px 60px rgba(26,26,46,0.20),
+    inset 0 1px 0 rgba(255,255,255,0.6);
+}
+
+/* the old section layout assumed a bare page, so tidy it up inside the box */
+.home-glass .stats {
+  margin: 0 0 60px;
+  gap: 28px;
+}
+.home-glass .features {
+  margin-top: 40px;
+}
+.home-glass .features-heading h2 {
+  font-family: 'Poppins', sans-serif;   /* Manrope was never loaded */
+}
+.home-glass .journey {
+  background: transparent;              /* let the glass show through */
+  padding: 80px 10px 50px;
+}
+
+/* cards stay solid so the text is easy to read */
+.home-glass .stat-card,
+.home-glass .feature-card,
+.home-glass .journey-step {
+  background: rgba(255,255,255,0.9);
+}
+
+/* ---------- small fixes ---------- */
+.journey-step h3 {                      /* the original selector was missing its dot */
+  margin-top: 25px;
+  color: #0A3D91;
+  font-size: 22px;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .home-glass { width: calc(100% - 32px); padding: 32px 18px 10px; }
+  .journey-line { display: none; }
+  .journey-container { gap: 20px; }
+  .journey { padding-left: 0; padding-right: 0; }
+}
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 42px; }
+  .hero h2 { font-size: 24px; }
+  .hero p { font-size: 16px; }
+  .hero { padding-bottom: 140px; }
+  .features-heading h2,
+  .journey h2 { font-size: 32px; }
+  .nav-links { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vehicle { display: none; }
+}
+
+/* ==========================================================
+        FIX: wider glass box + single-row sections
+========================================================== */
+.home-glass {
+  width: calc(100% - 60px);
+  max-width: 1320px;
+  box-sizing: border-box;
+  padding: 50px 30px 20px;
+}
+
+/* the 4 top cards: one row */
+.home-glass .stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin: 0 0 60px;
+}
+.home-glass .stat-card {
+  width: auto;
+  padding: 30px 20px;
+}
+
+/* the 4 "Why Choose" cards: one row */
+.home-glass .features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+.home-glass .feature-card {
+  padding: 28px 22px;
+}
+
+/* journey: 4 steps in one row, dotted lines in between */
+.home-glass .journey-container {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+}
+.home-glass .journey-step {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 26px 16px;
+  text-align: center;
+}
+.home-glass .journey-line {
+  flex: 0 0 50px;
+  width: 50px;
+  margin-top: 0;
+}
+
+/* tablets and phones: allow wrapping again so nothing gets squashed */
+@media (max-width: 1000px) {
+  .home-glass .stats,
+  .home-glass .features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .home-glass .journey-container {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .home-glass .journey-step {
+    flex: 1 1 200px;
+  }
+  .home-glass .journey-line {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .home-glass .stats,
+  .home-glass .features {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================
+        ROAD SCROLLS WITH THE PAGE
+========================================================== */
+body {
+  position: relative;
+  overflow-x: hidden;
+}
+
+.road-bg {
+  position: absolute;      /* was fixed */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;            /* covers the whole page height */
+  overflow: hidden;
+  z-index: -1;
+}
+
+.road-bg svg {
+  display: block;
+  width: 100%;
+  height: auto;            /* keeps the road's proportions */
+}

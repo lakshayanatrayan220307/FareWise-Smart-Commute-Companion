@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>Login | FareWise</title>
+    <!-- Main FareWise CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Login Page CSS -->
+    <link rel="stylesheet" href="login.css">
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+<!-- ==========================================================
+                    NAVIGATION BAR
+========================================================== -->
+<nav>
+    <div class="logo">
+        <img
+            src="farewise-logo.png"
+            class="nav-logo"
+        >
+        <span>
+            Fare<span class="highlight">Wise</span>
+        </span>
+    </div>
+    <ul class="nav-links">
+        <li>
+            <a href="index.html">
+                Home
+            </a>
+        </li>
+        <li>
+            <a href="estimate.html">
+                Estimate Fare
+            </a>
+        </li>
+        <li>
+            <a href="history.html">
+                Ride History
+            </a>
+        </li>
+        <li>
+            <a href="tracker.html">
+                Expense Tracker
+            </a>
+        </li>
+        <!-- LOGIN -->
+        <li>
+            <a
+                href="login.html"
+                class="active"
+            >
+                Login
+            </a>
+        </li>
+    </ul>
+</nav>
+<!-- ==========================================================
+                    LOGIN PAGE
+========================================================== -->
+<main class="login-page">
+    <!-- ANIMATED ROAD BACKGROUND -->
+<div class="road-bg" aria-hidden="true">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+
+    <!-- Road -->
+    <path id="roadPath"
+          d="M -150 620 C 150 620, 250 250, 560 300 S 900 760, 1180 640 S 1500 150, 1800 260"
+          fill="none" stroke="#1a1a2e" stroke-width="100" stroke-linecap="round"/>
+    <path d="M -150 620 C 150 620, 250 250, 560 300 S 900 760, 1180 640 S 1500 150, 1800 260"
+          fill="none" stroke="#2b3050" stroke-width="90" stroke-linecap="round"/>
+    <path d="M -150 620 C 150 620, 250 250, 560 300 S 900 760, 1180 640 S 1500 150, 1800 260"
+          fill="none" stroke="#f4a213" stroke-width="3" stroke-dasharray="22 18" opacity="0.85"/>
+
+    <!-- CAR (leaves first) -->
+    <g class="vehicle">
+      <rect x="-34" y="-16" width="68" height="32" rx="10" fill="#e63946"/>
+      <rect x="-16" y="-12" width="26" height="24" rx="5" fill="#ff6b76"/>
+      <rect x="12" y="-11" width="10" height="22" rx="3" fill="#1a1a2e" opacity="0.75"/>
+      <rect x="-26" y="-10" width="8" height="20" rx="3" fill="#1a1a2e" opacity="0.75"/>
+      <rect x="31" y="-13" width="4" height="7" rx="2" fill="#ffe9a8"/>
+      <rect x="31" y="6" width="4" height="7" rx="2" fill="#ffe9a8"/>
+      <animateMotion dur="20s" begin="0s" repeatCount="indefinite" rotate="auto"
+                     calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.45;1">
+        <mpath href="#roadPath"/>
+      </animateMotion>
+    </g>
+
+    <!-- BIKE (faster, leaves after the car) -->
+    <g class="vehicle">
+      <rect x="-22" y="-2.5" width="44" height="5" rx="2.5" fill="#1a1a2e"/>
+      <rect x="11" y="-12" width="4" height="24" rx="2" fill="#333"/>
+      <ellipse cx="-3" cy="0" rx="11" ry="9" fill="#f4a213"/>
+      <circle cx="4" cy="0" r="6.5" fill="#0f3460"/>
+      <animateMotion dur="20s" begin="7s" repeatCount="indefinite" rotate="auto"
+                     calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.35;1">
+        <mpath href="#roadPath"/>
+      </animateMotion>
+    </g>
+
+    <!-- AUTO (slower, leaves last) -->
+    <g class="vehicle">
+      <rect x="-30" y="-16" width="50" height="32" rx="9" fill="#1a1a2e"/>
+      <rect x="-28" y="-14" width="40" height="28" rx="8" fill="#f4c20d"/>
+      <rect x="13" y="-12" width="5" height="24" rx="2" fill="#1a1a2e" opacity="0.6"/>
+      <rect x="20" y="-4" width="11" height="8" rx="3" fill="#333"/>
+      <animateMotion dur="20s" begin="14s" repeatCount="indefinite" rotate="auto"
+                     calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.55;1">
+        <mpath href="#roadPath"/>
+      </animateMotion>
+    </g>
+
+  </svg>
+</div>
+    <div class="login-container">
+        <!-- ==================================================
+                        LEFT SIDE
+        ================================================= -->
+        <section class="login-info">
+            <div class="login-brand">
+                <img
+                    src="farewise-logo.png"
+                    alt="FareWise Logo"
+                >
+                <h1>
+                    Fare<span>Wise</span>
+                </h1>
+            </div>
+            <h2>
+                Travel Smart.<br>
+                Pay Fair.
+            </h2>
+            <p>
+                Your smart commute companion for fair fares,
+                safer travel and smarter expense management.
+            </p>
+            <div class="login-benefits">
+                <div class="benefit">
+                    <div class="benefit-icon">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <div>
+                        <h3>
+                            Smart Fare Estimation
+                        </h3>
+                        <p>
+                            Know the fair price before
+                            you book your ride.
+                        </p>
+                    </div>
+                </div>
+                <div class="benefit">
+                    <div class="benefit-icon">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+                    <div>
+                        <h3>
+                            Personal Ride History
+                        </h3>
+                        <p>
+                            Keep your rides organized
+                            in one place.
+                        </p>
+                    </div>
+                </div>
+                <div class="benefit">
+                    <div class="benefit-icon">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+                    <div>
+                        <h3>
+                            Expense Tracking
+                        </h3>
+                        <p>
+                            Understand and manage
+                            your travel spending.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ==================================================
+                        RIGHT SIDE
+        ================================================== -->
+        <section class="login-card">
+            <!-- LOGIN HEADER -->
+            <div class="login-header">
+                <div class="login-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <h2>
+                    Welcome to FareWise!
+                </h2>
+                <p>
+                    Sign in to continue your
+                    smart commute journey.
+                </p>
+            </div>
+            <!-- ==================================================
+                        EMAIL + PASSWORD LOGIN
+            ================================================== -->
+            <div class="login-tabs">
+    <button type="button" class="tab-btn active" id="tabEmail">
+        <i class="fa-solid fa-envelope"></i> Email
+    </button>
+
+    <button type="button" class="tab-btn" id="tabPhone">
+        <i class="fa-solid fa-mobile-screen"></i> Phone
+    </button>
+</div>
+<div id="emailPanel">
+            <form
+    id="loginForm"
+    class="login-form"
+>
+    <!-- EMAIL -->
+    <div class="form-group">
+        <label for="email">
+            Email Address
+        </label>
+        <div class="input-wrapper">
+            <i class="fa-solid fa-envelope"></i>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+        </div>
+    </div>
+    <!-- PASSWORD -->
+    <div class="form-group">
+        <label for="password">
+            Password
+        </label>
+        <div class="input-wrapper">
+            <i class="fa-solid fa-lock"></i>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+            >
+            <button
+                type="button"
+                class="password-toggle"
+                id="togglePassword"
+                aria-label="Show password"
+            >
+                <i class="fa-solid fa-eye"></i>
+            </button>
+        </div>
+    </div>
+    <!-- FORGOT PASSWORD -->
+    <div class="login-options">
+        <label class="remember-me">
+            <input
+                type="checkbox"
+                id="rememberMe"
+            >
+            <span>
+                Remember me
+            </span>
+        </label>
+        <a href="#" id="forgotPassword">
+            Forgot Password?
+        </a>
+    </div>
+    <!-- LOGIN BUTTON -->
+    <button type="submit" class="login-btn" id="loginSubmitBtn">
+    <i class="fa-solid fa-right-to-bracket"></i>
+    <span id="loginBtnText">Login</span>
+</button>
+
+<p class="switch-mode">
+    <span id="modeText">New to FareWise?</span>
+    <a href="#" id="modeToggle">Create account</a>
+</p>
+</form>
+</div>
+<div id="phonePanel" class="hidden">
+
+    <!-- STEP 1: PHONE NUMBER -->
+    <div id="phoneStep">
+        <div class="form-group">
+            <label for="phoneNumber">Phone Number</label>
+            <div class="phone-input">
+                <span class="country-code">🇮🇳 +91</span>
+                <input type="tel" id="phoneNumber" maxlength="10"
+                       inputmode="numeric" placeholder="Enter 10-digit number">
+            </div>
+        </div>
+        <button type="button" class="login-btn" id="sendOtpBtn">
+            <i class="fa-solid fa-paper-plane"></i> Send OTP
+        </button>
+    </div>
+
+    <!-- STEP 2: OTP -->
+    <div id="otpStep" class="hidden">
+        <p class="otp-info">
+            OTP sent to <strong id="otpPhoneLabel"></strong>
+            <a href="#" id="changeNumber">Change</a>
+        </p>
+        <div class="form-group">
+            <label for="otpInput">Enter 6-digit OTP</label>
+            <input type="text" id="otpInput" class="otp-input" maxlength="6"
+                   inputmode="numeric" autocomplete="one-time-code" placeholder="••••••">
+        </div>
+        <button type="button" class="login-btn" id="verifyOtpBtn">
+            <i class="fa-solid fa-circle-check"></i> Verify & Login
+        </button>
+        <p class="resend-text">
+            <span id="resendTimer"></span>
+            <a href="#" id="resendOtp" class="hidden">Resend OTP</a>
+        </p>
+    </div>
+
+    <!-- Invisible reCAPTCHA (required by Firebase) -->
+    <div id="recaptcha-container"></div>
+</div>
+<!-- LOGIN MESSAGE -->
+<div
+    id="loginMessage"
+    class="login-message"
+></div>
+            <!-- ==================================================
+                            GOOGLE LOGIN
+            ================================================== -->
+            <div class="google-section">
+    <p class="google-title">Or continue with your Google account</p>
+    <div id="googleBtnContainer"></div>
+</div>
+            <!-- ==================================================
+                        SECURITY MESSAGE
+            ================================================== -->
+            <div class="login-note">
+                <i class="fa-solid fa-shield-halved"></i>
+                <p>
+                    Your account information is securely
+                    protected. Google sign-in uses your
+                    Google account only to identify your
+                    FareWise account.
+                </p>
+            </div>
+            <!-- ==================================================
+                        BACK TO HOME
+            ================================================== -->
+            <a
+                href="index.html"
+                class="back-home"
+            >
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Home
+            </a>
+        </section>
+    </div>
+</main>
+<!-- ==========================================================
+                    FOOTER
+========================================================== -->
+<footer>
+    <div class="footer-logo">
+        <img
+            src="farewise-logo.png"
+            class="footer-img"
+        >
+        <h2>
+            FareWise
+        </h2>
+    </div>
+    <p class="footer-tagline">
+        Travel Smart. Pay Fair.
+    </p>
+    <div class="footer-links">
+        <a href="index.html">
+            Home
+        </a>
+        <a href="estimate.html">
+            Estimate Fare
+        </a>
+        <a href="history.html">
+            Ride History
+        </a>
+        <a href="tracker.html">
+            Expense Tracker
+        </a>
+        <a href="login.html">
+            Login
+        </a>
+    </div>
+    <p class="copyright">
+        © 2026 FareWise. All Rights Reserved.
+    </p>
+</footer>
+<!-- Login JavaScript -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="firebase-init.js"></script>
+<script src="login.js"></script>
+<script src="phone-login.js"></script>
+</body>
+</html>

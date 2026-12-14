@@ -5,177 +5,580 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>FareWise – Smart Commute Companion</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="profile.css">
+  <link rel="stylesheet" href="home.css" />
   <link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 <body>
 
-  <!-- Navigation Bar -->
+    <!-- ANIMATED ROAD BACKGROUND (scrolls with the page) -->
+  <div class="road-bg" aria-hidden="true">
+    <svg viewBox="0 0 1600 2300" preserveAspectRatio="xMidYMin slice">
+      <path id="roadPath"
+            d="M -150 800 C 250 800, 450 650, 800 800 S 1350 1050, 1000 1300 S 300 1450, 450 1750 S 1200 2000, 1750 2150"
+            fill="none" stroke="#1a1a2e" stroke-width="100" stroke-linecap="round"/>
+      <path d="M -150 800 C 250 800, 450 650, 800 800 S 1350 1050, 1000 1300 S 300 1450, 450 1750 S 1200 2000, 1750 2150"
+            fill="none" stroke="#2b3050" stroke-width="90" stroke-linecap="round"/>
+      <path d="M -150 800 C 250 800, 450 650, 800 800 S 1350 1050, 1000 1300 S 300 1450, 450 1750 S 1200 2000, 1750 2150"
+            fill="none" stroke="#f4a213" stroke-width="3" stroke-dasharray="22 18" opacity="0.85"/>
+
+            <!-- ============ CARS ============ -->
+      <g class="vehicle">
+        <rect x="-34" y="-16" width="68" height="32" rx="10" fill="#e63946"/>
+        <rect x="-16" y="-12" width="26" height="24" rx="5" fill="#fff" fill-opacity="0.28"/>
+        <rect x="12" y="-11" width="10" height="22" rx="3" fill="#1a1a2e" opacity="0.75"/>
+        <rect x="-26" y="-10" width="8" height="20" rx="3" fill="#1a1a2e" opacity="0.75"/>
+        <rect x="31" y="-13" width="4" height="7" rx="2" fill="#ffe9a8"/>
+        <rect x="31" y="6" width="4" height="7" rx="2" fill="#ffe9a8"/>
+        <animateMotion dur="36s" begin="0s" repeatCount="indefinite" rotate="auto" calcMode="linear">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+
+      <g class="vehicle">
+        <rect x="-34" y="-16" width="68" height="32" rx="10" fill="#2a9d8f"/>
+        <rect x="-16" y="-12" width="26" height="24" rx="5" fill="#fff" fill-opacity="0.28"/>
+        <rect x="12" y="-11" width="10" height="22" rx="3" fill="#1a1a2e" opacity="0.75"/>
+        <rect x="-26" y="-10" width="8" height="20" rx="3" fill="#1a1a2e" opacity="0.75"/>
+        <rect x="31" y="-13" width="4" height="7" rx="2" fill="#ffe9a8"/>
+        <rect x="31" y="6" width="4" height="7" rx="2" fill="#ffe9a8"/>
+        <animateMotion dur="36s" begin="-12s" repeatCount="indefinite" rotate="auto" calcMode="linear">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+
+      <g class="vehicle">
+        <rect x="-34" y="-16" width="68" height="32" rx="10" fill="#4361ee"/>
+        <rect x="-16" y="-12" width="26" height="24" rx="5" fill="#fff" fill-opacity="0.28"/>
+        <rect x="12" y="-11" width="10" height="22" rx="3" fill="#1a1a2e" opacity="0.75"/>
+        <rect x="-26" y="-10" width="8" height="20" rx="3" fill="#1a1a2e" opacity="0.75"/>
+        <rect x="31" y="-13" width="4" height="7" rx="2" fill="#ffe9a8"/>
+        <rect x="31" y="6" width="4" height="7" rx="2" fill="#ffe9a8"/>
+        <animateMotion dur="36s" begin="-24s" repeatCount="indefinite" rotate="auto" calcMode="linear">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+
+      <!-- ============ BIKES ============ -->
+      <g class="vehicle">
+        <rect x="-22" y="-2.5" width="44" height="5" rx="2.5" fill="#1a1a2e"/>
+        <rect x="11" y="-12" width="4" height="24" rx="2" fill="#333"/>
+        <ellipse cx="-3" cy="0" rx="11" ry="9" fill="#f4a213"/>
+        <circle cx="4" cy="0" r="6.5" fill="#0f3460"/>
+        <animateMotion dur="36s" begin="-4s" repeatCount="indefinite" rotate="auto" calcMode="linear">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+
+      <g class="vehicle">
+        <rect x="-22" y="-2.5" width="44" height="5" rx="2.5" fill="#1a1a2e"/>
+        <rect x="11" y="-12" width="4" height="24" rx="2" fill="#333"/>
+        <ellipse cx="-3" cy="0" rx="11" ry="9" fill="#e63946"/>
+        <circle cx="4" cy="0" r="6.5" fill="#0f3460"/>
+        <animateMotion dur="36s" begin="-16s" repeatCount="indefinite" rotate="auto" calcMode="linear">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+
+      <g class="vehicle">
+        <rect x="-22" y="-2.5" width="44" height="5" rx="2.5" fill="#1a1a2e"/>
+        <rect x="11" y="-12" width="4" height="24" rx="2" fill="#333"/>
+        <ellipse cx="-3" cy="0" rx="11" ry="9" fill="#6a4c93"/>
+        <circle cx="4" cy="0" r="6.5" fill="#0f3460"/>
+        <animateMotion dur="36s" begin="-28s" repeatCount="indefinite" rotate="auto" calcMode="linear">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+
+      <!-- ============ AUTOS ============ -->
+      <g class="vehicle">
+        <rect x="-30" y="-16" width="50" height="32" rx="9" fill="#1a1a2e"/>
+        <rect x="-28" y="-14" width="40" height="28" rx="8" fill="#f4c20d"/>
+        <rect x="13" y="-12" width="5" height="24" rx="2" fill="#1a1a2e" opacity="0.6"/>
+        <rect x="20" y="-4" width="11" height="8" rx="3" fill="#333"/>
+        <animateMotion dur="36s" begin="-8s" repeatCount="indefinite" rotate="auto" calcMode="linear">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+
+      <g class="vehicle">
+        <rect x="-30" y="-16" width="50" height="32" rx="9" fill="#1a1a2e"/>
+        <rect x="-28" y="-14" width="40" height="28" rx="8" fill="#2a9d8f"/>
+        <rect x="13" y="-12" width="5" height="24" rx="2" fill="#1a1a2e" opacity="0.6"/>
+        <rect x="20" y="-4" width="11" height="8" rx="3" fill="#333"/>
+        <animateMotion dur="36s" begin="-20s" repeatCount="indefinite" rotate="auto" calcMode="linear">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+
+      <g class="vehicle">
+        <rect x="-30" y="-16" width="50" height="32" rx="9" fill="#1a1a2e"/>
+        <rect x="-28" y="-14" width="40" height="28" rx="8" fill="#e76f51"/>
+        <rect x="13" y="-12" width="5" height="24" rx="2" fill="#1a1a2e" opacity="0.6"/>
+        <rect x="20" y="-4" width="11" height="8" rx="3" fill="#333"/>
+        <animateMotion dur="36s" begin="-32s" repeatCount="indefinite" rotate="auto" calcMode="linear">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Navigation Bar (unchanged) -->
   <nav>
     <div class="logo">
-    <img src="farewise-logo.png" class="nav-logo">
-    <span>Fare<span class="highlight">Wise</span></span>
-</div>
+      <img src="farewise-logo.png" class="nav-logo" alt="FareWise Logo">
+      <span>Fare<span class="highlight">Wise</span></span>
+    </div>
     <ul class="nav-links">
-    <li><a href="index.html" class="active">Home</a></li>
-    <li><a href="estimate.html">Estimate Fare</a></li>
-    <li><a href="history.html">Ride History</a></li>
-    <li><a href="tracker.html">Expense Tracker</a></li>
-</ul>
-</nav>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="estimate.html">Estimate Fare</a></li>
+      <li><a href="history.html">Ride History</a></li>
+      <li><a href="tracker.html">Expense Tracker</a></li>
+      <li><a href="login.html" class="login-nav-btn">Login</a></li>
+    </ul>
+  </nav>
 
-  <!-- Hero Section -->
+  <!-- Hero Section (text unchanged, skyline added at the bottom) -->
   <section class="hero">
     <h1>Travel Smart. Pay Fair.</h1>
     <h2>Your AI Travel Decision Assistant</h2>
     <p>FareWise helps you estimate fair auto, cab and bike taxi fares so you never get overcharged again.</p>
     <div class="hero-buttons">
-        <a href="estimate.html" class="btn">Estimate My Fare</a>
-        <a href="#about" class="btn btn-secondary">Learn More</a>
+      <a href="estimate.html" class="btn">Estimate My Fare</a>
+      <a href="#about" class="btn btn-secondary">Learn More</a>
+    </div>
+
+        <!-- CHENNAI SKYLINE -->
+    <div class="skyline" aria-hidden="true">
+      <svg viewBox="0 0 1600 160" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <pattern id="winS" width="10" height="12" patternUnits="userSpaceOnUse">
+            <rect x="3" y="3" width="4" height="6" rx="1" fill="#f4a213" opacity="0.65"/>
+          </pattern>
+          <pattern id="winM" width="14" height="16" patternUnits="userSpaceOnUse">
+            <rect x="4" y="5" width="6" height="7" rx="1" fill="#f4a213" opacity="0.6"/>
+          </pattern>
+          <pattern id="winL" width="20" height="20" patternUnits="userSpaceOnUse">
+            <rect x="5" y="5" width="10" height="9" rx="1" fill="#f4a213" opacity="0.55"/>
+          </pattern>
+          <pattern id="winRow" width="12" height="10" patternUnits="userSpaceOnUse">
+            <rect x="2" y="2" width="8" height="6" rx="1" fill="#f4a213" opacity="0.6"/>
+          </pattern>
+        </defs>
+
+        <!-- ================= BUILDINGS ================= -->
+
+        <!-- 1. House with pitched roof + chimney -->
+        <g fill="#0b1733">
+          <rect x="20" y="112" width="60" height="30"/>
+          <polygon points="12,112 50,88 88,112"/>
+          <rect x="66" y="92" width="9" height="16"/>
+        </g>
+        <g fill="#f4a213" opacity="0.65">
+          <rect x="28" y="120" width="10" height="9" rx="1"/>
+          <rect x="60" y="120" width="10" height="9" rx="1"/>
+        </g>
+        <rect x="44" y="126" width="9" height="16" rx="1" fill="#f4a213" opacity="0.4"/>
+
+        <!-- 2. Skyscraper with antenna -->
+        <g fill="#091227">
+          <rect x="110" y="26" width="46" height="116"/>
+          <rect x="118" y="14" width="30" height="12"/>
+          <rect x="131" y="0" width="3" height="14"/>
+        </g>
+        <rect x="110" y="26" width="46" height="116" fill="url(#winS)"/>
+        <circle cx="132.5" cy="3" r="2.5" fill="#e63946">
+          <animate attributeName="opacity" values="1;0.1;1" dur="2s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- 3. Apartment block with rooftop water tank -->
+        <g fill="#0c1a38">
+          <rect x="172" y="68" width="90" height="74"/>
+          <rect x="190" y="54" width="24" height="14"/>
+          <rect x="193" y="68" width="3" height="0"/>
+        </g>
+        <rect x="172" y="68" width="90" height="74" fill="url(#winL)"/>
+        <rect x="190" y="52" width="24" height="3" fill="#0c1a38"/>
+
+        <!-- 4. Small shop with flat roof and sign -->
+        <g fill="#0a1530">
+          <rect x="278" y="104" width="52" height="38"/>
+          <rect x="274" y="98" width="60" height="7"/>
+        </g>
+        <rect x="284" y="112" width="40" height="14" fill="#f4a213" opacity="0.45"/>
+
+        <!-- 5. Office tower with slanted glass top -->
+        <g fill="#0b1733">
+          <polygon points="345,142 345,56 405,40 405,142"/>
+        </g>
+        <polygon points="345,142 345,56 405,40 405,142" fill="url(#winM)"/>
+
+        <!-- 6. Gopuram (temple tower) -->
+        <g fill="#0e1c3d" stroke="#1d3166" stroke-width="1">
+          <rect x="425" y="108" width="120" height="34"/>
+          <polygon points="431,108 539,108 531,90 439,90"/>
+          <polygon points="441,90 529,90 522,72 448,72"/>
+          <polygon points="450,72 520,72 514,56 456,56"/>
+          <polygon points="458,56 512,56 506,42 464,42"/>
+          <polygon points="466,42 504,42 498,30 472,30"/>
+          <polygon points="474,30 496,30 492,20 478,20"/>
+          <ellipse cx="485" cy="15" rx="5" ry="7"/>
+          <rect x="483" y="2" width="4" height="8"/>
+        </g>
+        <!-- pillars and lit doorway -->
+        <g fill="#1d3166">
+          <rect x="433" y="110" width="5" height="32"/>
+          <rect x="452" y="110" width="5" height="32"/>
+          <rect x="513" y="110" width="5" height="32"/>
+          <rect x="532" y="110" width="5" height="32"/>
+        </g>
+        <path d="M472 142 V122 Q485 110 498 122 V142 Z" fill="#f4a213" opacity="0.5"/>
+        <!-- lit niches on each tier -->
+        <g fill="#f4a213" opacity="0.6">
+          <rect x="450" y="96" width="5" height="7"/><rect x="465" y="96" width="5" height="7"/>
+          <rect x="500" y="96" width="5" height="7"/><rect x="515" y="96" width="5" height="7"/>
+          <rect x="460" y="78" width="5" height="6"/><rect x="480" y="78" width="5" height="6"/><rect x="505" y="78" width="5" height="6"/>
+          <rect x="472" y="61" width="5" height="5"/><rect x="494" y="61" width="5" height="5"/>
+          <rect x="482" y="47" width="5" height="5"/>
+        </g>
+
+        <!-- 7. Factory: sawtooth roof + 2 chimneys -->
+        <g fill="#091227">
+          <rect x="575" y="98" width="150" height="44"/>
+          <polygon points="575,98 575,82 612,98"/>
+          <polygon points="612,98 612,82 649,98"/>
+          <polygon points="649,98 649,82 686,98"/>
+          <polygon points="686,98 686,82 723,98"/>
+          <rect x="598" y="38" width="13" height="60"/>
+          <rect x="648" y="52" width="13" height="46"/>
+          <rect x="595" y="36" width="19" height="4"/>
+          <rect x="645" y="50" width="19" height="4"/>
+        </g>
+        <rect x="575" y="108" width="150" height="14" fill="url(#winRow)"/>
+        <rect x="598" y="56" width="13" height="3" fill="#1d3166"/>
+        <rect x="648" y="68" width="13" height="3" fill="#1d3166"/>
+        <rect x="690" y="124" width="22" height="18" fill="#f4a213" opacity="0.35"/>
+
+        <!-- factory smoke (3 puffs per chimney, out of step) -->
+        <g fill="#8e9bbd">
+          <circle cx="604" cy="36" r="5" opacity="0">
+            <animate attributeName="cy" values="36;-2" dur="5s" begin="0s" repeatCount="indefinite"/>
+            <animate attributeName="cx" values="604;622" dur="5s" begin="0s" repeatCount="indefinite"/>
+            <animate attributeName="r" values="4;12" dur="5s" begin="0s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.55;0" dur="5s" begin="0s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="604" cy="36" r="5" opacity="0">
+            <animate attributeName="cy" values="36;-2" dur="5s" begin="1.7s" repeatCount="indefinite"/>
+            <animate attributeName="cx" values="604;622" dur="5s" begin="1.7s" repeatCount="indefinite"/>
+            <animate attributeName="r" values="4;12" dur="5s" begin="1.7s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.55;0" dur="5s" begin="1.7s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="604" cy="36" r="5" opacity="0">
+            <animate attributeName="cy" values="36;-2" dur="5s" begin="3.4s" repeatCount="indefinite"/>
+            <animate attributeName="cx" values="604;622" dur="5s" begin="3.4s" repeatCount="indefinite"/>
+            <animate attributeName="r" values="4;12" dur="5s" begin="3.4s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.55;0" dur="5s" begin="3.4s" repeatCount="indefinite"/>
+          </circle>
+
+          <circle cx="654" cy="50" r="5" opacity="0">
+            <animate attributeName="cy" values="50;6" dur="5.5s" begin="0.8s" repeatCount="indefinite"/>
+            <animate attributeName="cx" values="654;674" dur="5.5s" begin="0.8s" repeatCount="indefinite"/>
+            <animate attributeName="r" values="4;12" dur="5.5s" begin="0.8s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.5;0" dur="5.5s" begin="0.8s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="654" cy="50" r="5" opacity="0">
+            <animate attributeName="cy" values="50;6" dur="5.5s" begin="2.6s" repeatCount="indefinite"/>
+            <animate attributeName="cx" values="654;674" dur="5.5s" begin="2.6s" repeatCount="indefinite"/>
+            <animate attributeName="r" values="4;12" dur="5.5s" begin="2.6s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.5;0" dur="5.5s" begin="2.6s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="654" cy="50" r="5" opacity="0">
+            <animate attributeName="cy" values="50;6" dur="5.5s" begin="4.4s" repeatCount="indefinite"/>
+            <animate attributeName="cx" values="654;674" dur="5.5s" begin="4.4s" repeatCount="indefinite"/>
+            <animate attributeName="r" values="4;12" dur="5.5s" begin="4.4s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.5;0" dur="5.5s" begin="4.4s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+
+        <!-- 8. Mid-rise block -->
+        <g fill="#0c1a38">
+          <rect x="745" y="72" width="70" height="70"/>
+        </g>
+        <rect x="745" y="72" width="70" height="70" fill="url(#winM)"/>
+
+        <!-- 9. Tall skyscraper with spire -->
+        <g fill="#091227">
+          <polygon points="830,142 830,24 855,6 880,24 880,142"/>
+          <rect x="853" y="-2" width="4" height="10"/>
+        </g>
+        <polygon points="830,142 830,24 855,6 880,24 880,142" fill="url(#winS)"/>
+        <circle cx="855" cy="2" r="2.5" fill="#e63946">
+          <animate attributeName="opacity" values="0.1;1;0.1" dur="2.4s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- 10. Row of three small houses, different roofs -->
+        <g fill="#0b1733">
+          <rect x="895" y="112" width="34" height="30"/>
+          <polygon points="890,112 912,94 934,112"/>
+
+          <rect x="933" y="108" width="34" height="34"/>
+          <polygon points="930,108 937,96 963,96 970,108"/>
+
+          <rect x="971" y="114" width="34" height="28"/>
+          <rect x="968" y="108" width="40" height="7"/>
+        </g>
+        <g fill="#f4a213" opacity="0.6">
+          <rect x="903" y="120" width="8" height="8" rx="1"/><rect x="915" y="120" width="8" height="8" rx="1"/>
+          <rect x="941" y="116" width="8" height="8" rx="1"/><rect x="953" y="116" width="8" height="8" rx="1"/>
+          <rect x="979" y="122" width="8" height="8" rx="1"/>
+        </g>
+
+        <!-- 11. Hospital block with rooftop units and cross -->
+        <g fill="#0c1a38">
+          <rect x="1030" y="60" width="104" height="82"/>
+          <rect x="1042" y="50" width="16" height="10"/>
+          <rect x="1100" y="50" width="22" height="10"/>
+        </g>
+        <rect x="1030" y="60" width="104" height="82" fill="url(#winL)"/>
+        <g fill="#f4a213" opacity="0.85">
+          <rect x="1078" y="68" width="8" height="24"/>
+          <rect x="1070" y="76" width="24" height="8"/>
+        </g>
+
+        <!-- 12. Phone tower (lattice) -->
+        <g stroke="#14254d" stroke-width="2" fill="none">
+          <polyline points="1160,142 1175,34 1190,142"/>
+          <line x1="1163" y1="120" x2="1187" y2="120"/>
+          <line x1="1166" y1="96" x2="1184" y2="96"/>
+          <line x1="1169" y1="72" x2="1181" y2="72"/>
+          <line x1="1163" y1="120" x2="1184" y2="96"/>
+          <line x1="1187" y1="120" x2="1166" y2="96"/>
+          <line x1="1166" y1="96" x2="1181" y2="72"/>
+          <line x1="1184" y1="96" x2="1169" y2="72"/>
+        </g>
+        <circle cx="1175" cy="32" r="2.5" fill="#e63946">
+          <animate attributeName="opacity" values="1;0.1;1" dur="1.8s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- 13. Skyscraper -->
+        <g fill="#091227">
+          <rect x="1210" y="34" width="56" height="108"/>
+          <rect x="1220" y="24" width="36" height="10"/>
+        </g>
+        <rect x="1210" y="34" width="56" height="108" fill="url(#winS)"/>
+
+        <!-- 14. Mall: wide, low, with sign band -->
+        <g fill="#0b1733">
+          <rect x="1282" y="94" width="124" height="48"/>
+          <rect x="1278" y="88" width="132" height="8"/>
+        </g>
+        <rect x="1290" y="100" width="108" height="8" fill="#f4a213" opacity="0.4"/>
+        <rect x="1282" y="112" width="124" height="14" fill="url(#winRow)"/>
+
+        <!-- 15. Small workshop with one chimney + smoke -->
+        <g fill="#091227">
+          <rect x="1420" y="104" width="64" height="38"/>
+          <polygon points="1420,104 1420,92 1452,104"/>
+          <polygon points="1452,104 1452,92 1484,104"/>
+          <rect x="1464" y="68" width="11" height="36"/>
+          <rect x="1461" y="66" width="17" height="4"/>
+        </g>
+        <rect x="1426" y="112" width="52" height="10" fill="url(#winRow)"/>
+        <g fill="#8e9bbd">
+          <circle cx="1470" cy="64" r="4" opacity="0">
+            <animate attributeName="cy" values="64;14" dur="5s" begin="0.4s" repeatCount="indefinite"/>
+            <animate attributeName="cx" values="1470;1490" dur="5s" begin="0.4s" repeatCount="indefinite"/>
+            <animate attributeName="r" values="3;10" dur="5s" begin="0.4s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.5;0" dur="5s" begin="0.4s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="1470" cy="64" r="4" opacity="0">
+            <animate attributeName="cy" values="64;14" dur="5s" begin="2.4s" repeatCount="indefinite"/>
+            <animate attributeName="cx" values="1470;1490" dur="5s" begin="2.4s" repeatCount="indefinite"/>
+            <animate attributeName="r" values="3;10" dur="5s" begin="2.4s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.5;0" dur="5s" begin="2.4s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+
+        <!-- 16. House + apartment at the right edge -->
+        <g fill="#0b1733">
+          <rect x="1498" y="116" width="44" height="26"/>
+          <polygon points="1492,116 1520,96 1548,116"/>
+        </g>
+        <g fill="#f4a213" opacity="0.6">
+          <rect x="1506" y="123" width="9" height="8" rx="1"/>
+          <rect x="1526" y="123" width="9" height="8" rx="1"/>
+        </g>
+        <g fill="#0c1a38">
+          <rect x="1556" y="70" width="50" height="72"/>
+        </g>
+        <rect x="1556" y="70" width="50" height="72" fill="url(#winM)"/>
+
+        <!-- ================= ROAD ================= -->
+        <rect x="0" y="142" width="1600" height="18" fill="#070f22"/>
+        <line x1="0" y1="151" x2="1600" y2="151" stroke="#f4a213" stroke-width="1.5"
+              stroke-dasharray="14 12" opacity="0.8"/>
+
+        <!-- Vehicles going right -->
+        <g class="vehicle">
+          <rect x="-15" y="-5" width="30" height="10" rx="3" fill="#e63946"/>
+          <rect x="-4" y="-3.5" width="9" height="7" rx="2" fill="#ffffff" opacity="0.3"/>
+          <rect x="13" y="-4" width="3" height="3" fill="#ffe9a8"/>
+          <animateMotion dur="22s" begin="0s" repeatCount="indefinite" rotate="auto"
+                         path="M -60 146 L 1660 146"/>
+        </g>
+        <g class="vehicle">
+          <rect x="-12" y="-5" width="24" height="10" rx="3" fill="#f4c20d"/>
+          <rect x="3" y="-4" width="5" height="8" rx="2" fill="#1a1a2e" opacity="0.6"/>
+          <animateMotion dur="22s" begin="-11s" repeatCount="indefinite" rotate="auto"
+                         path="M -60 146 L 1660 146"/>
+        </g>
+
+        <!-- Vehicles going left -->
+        <g class="vehicle">
+          <rect x="-15" y="-5" width="30" height="10" rx="3" fill="#2a9d8f"/>
+          <rect x="-4" y="-3.5" width="9" height="7" rx="2" fill="#ffffff" opacity="0.3"/>
+          <rect x="13" y="-4" width="3" height="3" fill="#ffe9a8"/>
+          <animateMotion dur="26s" begin="-5s" repeatCount="indefinite" rotate="auto"
+                         path="M 1660 156 L -60 156"/>
+        </g>
+        <g class="vehicle">
+          <rect x="-10" y="-2" width="20" height="4" rx="2" fill="#f4a213"/>
+          <circle cx="3" cy="0" r="3" fill="#0f3460"/>
+          <animateMotion dur="26s" begin="-18s" repeatCount="indefinite" rotate="auto"
+                         path="M 1660 156 L -60 156"/>
+        </g>
+      </svg>
     </div>
   </section>
 
-  <!-- Core Features -->
-<section class="stats">
+  <!-- Everything below the hero sits in one glass box -->
+  <div class="home-glass">
 
-    <div class="stat-card">
+    <!-- Core Features -->
+    <section class="stats">
+      <div class="stat-card">
         <div class="stat-icon">🚖</div>
         <h2>Fair Fare</h2>
         <p>Estimate the correct fare before booking your ride.</p>
-    </div>
-
-    <div class="stat-card">
+      </div>
+      <div class="stat-card">
         <div class="stat-icon">🛡️</div>
         <h2>Overcharge Check</h2>
         <p>Compare the driver's price with the estimated fair fare.</p>
-    </div>
-
-    <div class="stat-card">
+      </div>
+      <div class="stat-card">
         <div class="stat-icon">📜</div>
         <h2>Ride History</h2>
         <p>Store and review all your previous trips and fare estimates.</p>
-    </div>
-
-    <div class="stat-card">
+      </div>
+      <div class="stat-card">
         <div class="stat-icon">📊</div>
         <h2>Expense Tracker</h2>
         <p>Monitor your travel spending and manage your commute budget.</p>
-    </div>
+      </div>
+    </section>
 
-</section>
+    <section class="features-heading" id="about">
+      <h2>Why Choose FareWise?</h2>
+      <p>Everything you need for smarter, safer and fairer travel.</p>
+    </section>
 
-<section class="features-heading" id="about">
-<h2>Why Choose FareWise?</h2>
-    <p>Everything you need for smarter, safer and fairer travel.</p>
-  </section>
+    <!-- Features Section -->
+    <section class="features">
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3>Fair Fare Estimation</h3>
+        <p>Estimate fares instantly</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🚨</div>
+        <h3>Overcharge Detection</h3>
+        <p>Spot overpriced rides</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Travel Suggestions</h3>
+        <p>Travel smarter with AI</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Expense Tracker</h3>
+        <p>Track every trip</p>
+      </div>
+    </section>
 
-  <!-- Features Section -->
-  <section class="features">
-    <div class="feature-card">
-      <div class="feature-icon">💰</div>
-      <h3>Fair Fare Estimation</h3>
-      <p>Estimate fares instantly</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">🚨</div>
-      <h3>Overcharge Detection</h3>
-      <p>Spot overpriced rides</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">🤖</div>
-      <h3>AI Travel Suggestions</h3>
-      <p>Travel smarter with AI</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">📊</div>
-      <h3>Expense Tracker</h3>
-      <p>Track every trip</p>
-    </div>
-  </section>
-
-  <!-- How It Works -->
-  <section class="journey">
-
-    <h2>Your Smart Commute Journey</h2>
-
-    <p class="journey-subtitle">
+    <!-- How It Works -->
+    <section class="journey">
+      <h2>Your Smart Commute Journey</h2>
+      <p class="journey-subtitle">
         Four simple steps to a fair and confident ride.
-    </p>
+      </p>
 
-    <div class="journey-container">
-
-        <!-- Step 1 -->
-
+      <div class="journey-container">
         <div class="journey-step">
-
-            <div class="step-number">01</div>
-
-            <div class="journey-icon">
-                <i class="fa-solid fa-road"></i>
-            </div>
-
-            <h3>Enter Route</h3>
-
-            <p>Choose pickup & destination</p>
-
+          <div class="step-number">01</div>
+          <div class="journey-icon"><i class="fa-solid fa-road"></i></div>
+          <h3>Enter Route</h3>
+          <p>Choose pickup &amp; destination</p>
         </div>
 
         <div class="journey-line"></div>
 
-        <!-- Step 2 -->
-
         <div class="journey-step">
-
-            <div class="step-number">02</div>
-
-            <div class="journey-icon">
-                <i class="fa-solid fa-tower-broadcast"></i>
-            </div>
-
-            <h3>AI Analysis</h3>
-
-            <p>Analyzes distance & traffic</p>
+          <div class="step-number">02</div>
+          <div class="journey-icon"><i class="fa-solid fa-tower-broadcast"></i></div>
+          <h3>AI Analysis</h3>
+          <p>Analyzes distance &amp; traffic</p>
         </div>
+
         <div class="journey-line"></div>
-        <!-- Step 3 -->
+
         <div class="journey-step">
-            <div class="step-number">03</div>
-            <div class="journey-icon">
-                <i class="fa-solid fa-receipt"></i>
-            </div>
-            <h3>Verify Fare</h3>
-            <p>Compare with driver fare</p>
+          <div class="step-number">03</div>
+          <div class="journey-icon"><i class="fa-solid fa-receipt"></i></div>
+          <h3>Verify Fare</h3>
+          <p>Compare with driver fare</p>
         </div>
+
         <div class="journey-line"></div>
-        <!-- Step 4 -->
+
         <div class="journey-step">
-            <div class="step-number">04</div>
-            <div class="journey-icon">
-                <i class="fa-solid fa-taxi"></i>
-            </div>
-            <h3>Ride Smart</h3>
-            <p>Travel with confidence</p>
+          <div class="step-number">04</div>
+          <div class="journey-icon"><i class="fa-solid fa-taxi"></i></div>
+          <h3>Ride Smart</h3>
+          <p>Travel with confidence</p>
         </div>
-    </div>
-</section>
+      </div>
+    </section>
+
+  </div><!-- /home-glass -->
+
   <footer>
     <div class="footer-logo">
-        <img src="farewise-logo.png" class="footer-img">
-        <h2>FareWise</h2>
+      <img src="farewise-logo.png" class="footer-img" alt="FareWise">
+      <h2>FareWise</h2>
     </div>
     <p class="footer-tagline">
-        Travel Smart. Pay Fair.
+      Travel Smart. Pay Fair.
     </p>
     <div class="footer-links">
-        <a href="#">Home</a>
-        <a href="#">Estimate Fare</a>
-        <a href="#">Ride History</a>
-        <a href="#">Expense Tracker</a>
+      <a href="index.html">Home</a>
+      <a href="estimate.html">Estimate Fare</a>
+      <a href="history.html">Ride History</a>
+      <a href="tracker.html">Expense Tracker</a>
     </div>
     <p class="copyright">
-        © 2026 FareWise. All Rights Reserved.
+      © 2026 FareWise. All Rights Reserved.
     </p>
   </footer>
+
+  <!-- JavaScript (order matters) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="firebase-init.js"></script>
+  <script src="auth.js"></script>
+  <script src="api.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

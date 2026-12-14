@@ -2,267 +2,389 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Expense Tracker | FareWise</title>
-  <link rel="stylesheet" href="tracker.css">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tracker.css" />
+  <link rel="stylesheet" href="profile.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
 </head>
 <body>
 
-  <!-- Navigation Bar -->
+  <!-- ANIMATED ROAD BACKGROUND (sits behind everything) -->
+  <div class="road-bg" aria-hidden="true">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+
+      <!-- Road -->
+      <path id="roadPath"
+            d="M -150 620 C 150 620, 250 250, 560 300 S 900 760, 1180 640 S 1500 150, 1800 260"
+            fill="none" stroke="#1a1a2e" stroke-width="100" stroke-linecap="round"/>
+      <path d="M -150 620 C 150 620, 250 250, 560 300 S 900 760, 1180 640 S 1500 150, 1800 260"
+            fill="none" stroke="#2b3050" stroke-width="90" stroke-linecap="round"/>
+      <path d="M -150 620 C 150 620, 250 250, 560 300 S 900 760, 1180 640 S 1500 150, 1800 260"
+            fill="none" stroke="#f4a213" stroke-width="3" stroke-dasharray="22 18" opacity="0.85"/>
+
+      <!-- CAR -->
+      <g class="vehicle">
+        <rect x="-34" y="-16" width="68" height="32" rx="10" fill="#e63946"/>
+        <rect x="-16" y="-12" width="26" height="24" rx="5" fill="#ff6b76"/>
+        <rect x="12" y="-11" width="10" height="22" rx="3" fill="#1a1a2e" opacity="0.75"/>
+        <rect x="-26" y="-10" width="8" height="20" rx="3" fill="#1a1a2e" opacity="0.75"/>
+        <rect x="31" y="-13" width="4" height="7" rx="2" fill="#ffe9a8"/>
+        <rect x="31" y="6" width="4" height="7" rx="2" fill="#ffe9a8"/>
+        <animateMotion dur="20s" begin="0s" repeatCount="indefinite" rotate="auto"
+                       calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.45;1">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+
+      <!-- BIKE -->
+      <g class="vehicle">
+        <rect x="-22" y="-2.5" width="44" height="5" rx="2.5" fill="#1a1a2e"/>
+        <rect x="11" y="-12" width="4" height="24" rx="2" fill="#333"/>
+        <ellipse cx="-3" cy="0" rx="11" ry="9" fill="#f4a213"/>
+        <circle cx="4" cy="0" r="6.5" fill="#0f3460"/>
+        <animateMotion dur="20s" begin="7s" repeatCount="indefinite" rotate="auto"
+                       calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.35;1">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+
+      <!-- AUTO -->
+      <g class="vehicle">
+        <rect x="-30" y="-16" width="50" height="32" rx="9" fill="#1a1a2e"/>
+        <rect x="-28" y="-14" width="40" height="28" rx="8" fill="#f4c20d"/>
+        <rect x="13" y="-12" width="5" height="24" rx="2" fill="#1a1a2e" opacity="0.6"/>
+        <rect x="20" y="-4" width="11" height="8" rx="3" fill="#333"/>
+        <animateMotion dur="20s" begin="14s" repeatCount="indefinite" rotate="auto"
+                       calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.55;1">
+          <mpath href="#roadPath"/>
+        </animateMotion>
+      </g>
+
+    </svg>
+  </div>
+
+  <!-- Navigation Bar (unchanged) -->
   <header>
     <nav class="navbar">
       <div class="logo">
-        <img src="farewise-logo.png" alt="FareWise Logo" width="120px">
+        <img src="farewise-logo.png" alt="FareWise Logo" width="120px" />
         <span>Fare<span class="highlight">Wise</span></span>
-        </div>
       </div>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="estimate.html">Estimate Fare</a></li>
         <li><a href="history.html">Ride History</a></li>
         <li><a href="tracker.html" class="active">Expense Tracker</a></li>
+        <li><a href="login.html" class="login-nav-btn">Login</a></li>
       </ul>
     </nav>
   </header>
 
-  <!-- Hero Header -->
+  <!-- Hero Header (unchanged) -->
   <section class="hero">
     <div class="breadcrumb">Home &rsaquo; <span>Expense Tracker</span></div>
     <h1>💳 Expense Tracker</h1>
     <p>Automatically track every ride, expense and saving in one place.</p>
   </section>
 
-  <main>
+  <!-- Main Content (inside the glass box) -->
+  <section class="history-section">
+    <div class="form-container tracker-glass">
 
-    <!-- Expense Summary Cards -->
-    <section class="stats-grid" id="summaryCards">
-      <div class="stat-card">
-        <div class="stat-icon orange">💰</div>
-        <div class="stat-info">
-          <div class="stat-value" id="totalSpent">₹0</div>
-          <div class="stat-label">Total Amount Spent</div>
+      <!-- Login Lock Screen -->
+      <div id="loginLock" class="login-lock" hidden>
+        <div class="login-lock-card">
+          <div class="login-lock-icon">🔐</div>
+          <h2>Login Required</h2>
+          <p>
+            Please login to FareWise to estimate fares,
+            calculate routes and save your rides.
+          </p>
+          <button
+            type="button"
+            class="login-lock-btn"
+            onclick="window.location.href='login.html'"
+          >
+            Login to FareWise
+          </button>
         </div>
       </div>
 
-      <div class="stat-card">
-        <div class="stat-icon blue">🚖</div>
-        <div class="stat-info">
-          <div class="stat-value" id="totalRides">0</div>
-          <div class="stat-label">Total Rides</div>
+      <!-- Protected Content -->
+      <div id="protectedContent" hidden>
+
+        <!-- Expense Summary Cards -->
+        <section class="stats-grid" id="summaryCards">
+          <div class="stat-card">
+            <div class="stat-icon orange">💰</div>
+            <div class="stat-info">
+              <div class="stat-value" id="totalSpent">₹0</div>
+              <div class="stat-label">Total Amount Spent</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon blue">🚖</div>
+            <div class="stat-info">
+              <div class="stat-value" id="totalRides">0</div>
+              <div class="stat-label">Total Rides</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon green">📊</div>
+            <div class="stat-info">
+              <div class="stat-value" id="avgCostPerRide">₹0</div>
+              <div class="stat-label">Average Cost Per Ride</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon purple">🏆</div>
+            <div class="stat-info">
+              <div class="stat-value" id="mostUsedVehicle">--</div>
+              <div class="stat-label">Most Used Vehicle</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon blue">🛣️</div>
+            <div class="stat-info">
+              <div class="stat-value" id="totalDistance">0 km</div>
+              <div class="stat-label">Distance Travelled</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon orange">⏱️</div>
+            <div class="stat-info">
+              <div class="stat-value" id="totalTravelTime">0 hr</div>
+              <div class="stat-label">Travel Time</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Monthly Expense Overview -->
+        <section class="section-block" id="monthlyOverviewSection">
+          <h2 class="section-heading">Monthly Expense Overview</h2>
+          <div class="monthly-overview-container" id="monthlyOverviewContainer">
+            <div class="no-data-card">
+              <div class="no-data-icon">📊</div>
+              <h3>No Expense Data Yet</h3>
+              <p>
+                Estimate your first ride to start tracking your monthly transportation expenses.
+              </p>
+              <a href="estimate.html" class="start-btn">
+                Estimate Your First Ride
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Expense Filters -->
+        <section class="filters-bar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchRide" placeholder="Search ride by location..." />
+          </div>
+
+          <select class="filter-select" id="vehicleFilter">
+            <option value="all">All Vehicles</option>
+            <option value="auto">Auto</option>
+            <option value="cab">Cab</option>
+            <option value="bike">Bike Taxi</option>
+          </select>
+
+          <select class="filter-select" id="monthFilter">
+            <option value="all">All Months</option>
+          </select>
+
+          <select class="filter-select" id="sortFilter">
+            <option value="newest">Newest</option>
+            <option value="oldest">Oldest</option>
+            <option value="highest">Highest Fare</option>
+            <option value="lowest">Lowest Fare</option>
+          </select>
+
+          <span class="results-count" id="resultsCount">0 rides found</span>
+        </section>
+
+        <!-- Expense Table -->
+        <section class="table-container" id="expenseTableContainer">
+          <table class="expense-table" id="expenseTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Vehicle</th>
+                <th>Pickup</th>
+                <th>Destination</th>
+                <th>Distance</th>
+                <th>Duration</th>
+                <th>Estimated Fare</th>
+                <th>Driver Fare</th>
+                <th>Money Saved</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="expenseTableBody">
+              <!-- Rows populated dynamically by JavaScript -->
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">🚖</div>
+          <h3>No rides yet.</h3>
+          <p>Estimate your first ride to automatically start tracking your transportation expenses.</p>
+          <a href="estimate.html" class="btn-primary">Estimate Fare</a>
         </div>
-      </div>
 
-      <div class="stat-card">
-        <div class="stat-icon green">📊</div>
-        <div class="stat-info">
-          <div class="stat-value" id="avgCostPerRide">₹0</div>
-          <div class="stat-label">Average Cost Per Ride</div>
-        </div>
-      </div>
+        <!-- Travel Insights -->
+        <section class="section-block" id="insightsSection">
+          <h2 class="section-heading">Travel Insights</h2>
+          <div class="insights-grid" id="insightsGrid">
+            <div class="insight-card">
+              <div class="insight-label">Most Expensive Ride</div>
+              <div class="insight-value" id="mostExpensiveRide">--</div>
+            </div>
+            <div class="insight-card">
+              <div class="insight-label">Cheapest Ride</div>
+              <div class="insight-value" id="cheapestRide">--</div>
+            </div>
+            <div class="insight-card">
+              <div class="insight-label">Longest Trip</div>
+              <div class="insight-value" id="longestTrip">--</div>
+            </div>
+            <div class="insight-card">
+              <div class="insight-label">Shortest Trip</div>
+              <div class="insight-value" id="shortestTrip">--</div>
+            </div>
+            <div class="insight-card">
+              <div class="insight-label">Money Saved This Month</div>
+              <div class="insight-value" id="moneySavedThisMonth">₹0</div>
+            </div>
+            <div class="insight-card">
+              <div class="insight-label">Average Daily Spending</div>
+              <div class="insight-value" id="avgDailySpending">₹0</div>
+            </div>
+          </div>
+        </section>
 
-      <div class="stat-card">
-        <div class="stat-icon purple">🏆</div>
-        <div class="stat-info">
-          <div class="stat-value" id="mostUsedVehicle">--</div>
-          <div class="stat-label">Most Used Vehicle</div>
-        </div>
-      </div>
+        <!-- Vehicle Usage Chart -->
+        <section class="section-block">
+          <h2 class="section-heading">Vehicle Usage</h2>
+          <div class="chart-card">
+            <div class="chart-wrap" id="chartWrap">
+              <canvas id="vehicleChart"></canvas>
+            </div>
+            <div class="chart-empty" id="chartEmpty" hidden>
+              <div class="chart-empty-icon">📈</div>
+              <h3>No vehicle data yet</h3>
+              <p id="chartEmptyText">
+                Your vehicle usage chart will appear here after your first ride.
+              </p>
+            </div>
+          </div>
+        </section>
 
-      <div class="stat-card">
-        <div class="stat-icon blue">🛣️</div>
-        <div class="stat-info">
-            <div class="stat-value" id="totalDistance">0 km</div>
-            <div class="stat-label">Distance Travelled</div>
-        </div>
-    </div>
+        <!-- Set Monthly Budget -->
+        <section class="section-block">
+          <h2 class="section-heading">Set Monthly Budget</h2>
+          <div class="budget-input">
+            <div class="budget-field">
+              <span class="budget-prefix">₹</span>
+              <input
+                type="number"
+                id="monthlyBudget"
+                placeholder="Enter monthly budget"
+                min="1"
+                step="1"
+              />
+            </div>
+            <button type="button" id="saveBudgetBtn" class="btn-save-budget">
+              Save Budget
+            </button>
+          </div>
+        </section>
 
-    <div class="stat-card">
-        <div class="stat-icon orange">⏱️</div>
-        <div class="stat-info">
-            <div class="stat-value" id="totalTravelTime">0 hr</div>
-            <div class="stat-label">Travel Time</div>
-        </div>
-    </div>
-    </section>
+        <!-- Budget Progress -->
+        <section class="section-block" id="budgetSection">
+          <h2 class="section-heading">Monthly Budget</h2>
+          <div class="budget-card" id="budgetCard">
+            <div class="budget-stats">
+              <div class="budget-item">
+                <span class="budget-label">Budget</span>
+                <span class="budget-value" id="budgetAmount">₹0</span>
+              </div>
+              <div class="budget-item">
+                <span class="budget-label">Spent This Month</span>
+                <span class="budget-value" id="budgetSpent">₹0</span>
+              </div>
+              <div class="budget-item">
+                <span class="budget-label">Remaining</span>
+                <span class="budget-value" id="budgetRemaining">₹0</span>
+              </div>
+            </div>
+            <div class="budget-progress">
+              <div id="budgetProgressFill"></div>
+            </div>
+            <div class="budget-meta">
+              <span id="budgetNote">Set a monthly budget above to start tracking.</span>
+              <span id="budgetPercent">0%</span>
+            </div>
+          </div>
+        </section>
 
-    <!-- Monthly Expense Overview -->
-    <section class="section-block" id="monthlyOverviewSection">
-      <h2 class="section-heading">Monthly Expense Overview</h2>
-      <div class="monthly-overview-container" id="monthlyOverviewContainer">
+        <!-- Export & Manage -->
+        <section class="section-block">
+          <h2 class="section-heading">Export &amp; Manage</h2>
+          <div class="export-card">
+            <div class="export-buttons">
+              <button type="button" class="btn-export" id="exportCsvBtn">📄 Export CSV</button>
+              <button type="button" class="btn-export" id="exportPdfBtn">🖨️ Print / PDF</button>
+              <button type="button" class="btn-export btn-export-danger" id="clearHistoryBtn">🗑 Clear History</button>
+            </div>
+          </div>
+        </section>
 
-    <div class="no-data-card">
-        <div class="no-data-icon">📊</div>
-        <h3>No Expense Data Yet</h3>
-        <p>
-            Estimate your first ride to start tracking your monthly transportation expenses.
-        </p>
+      </div><!-- /protectedContent -->
+    </div><!-- /tracker-glass -->
+  </section>
 
-        <a href="estimate.html" class="start-btn">
-            Estimate Your First Ride
-        </a>
-    </div>
-
-</div>
-    </section>
-
-    <!-- Expense Filters -->
-    <section class="filters-bar">
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="searchRide" placeholder="Search ride by location...">
-      </div>
-
-      <select class="filter-select" id="vehicleFilter">
-        <option value="all">All Vehicles</option>
-        <option value="auto">Auto</option>
-        <option value="cab">Cab</option>
-        <option value="bike">Bike Taxi</option>
-      </select>
-
-      <select class="filter-select" id="monthFilter">
-        <option value="all">All Months</option>
-      </select>
-
-      <select class="filter-select" id="sortFilter">
-        <option value="newest">Newest</option>
-        <option value="oldest">Oldest</option>
-        <option value="highest">Highest Fare</option>
-        <option value="lowest">Lowest Fare</option>
-      </select>
-
-      <span class="results-count" id="resultsCount">0 rides found</span>
-    </section>
-
-    <!-- Expense Table -->
-    <section class="table-container" id="expenseTableContainer">
-      <table class="expense-table" id="expenseTable">
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Vehicle</th>
-            <th>Pickup</th>
-            <th>Destination</th>
-            <th>Distance</th>
-            <th>Duration</th>
-            <th>Estimated Fare</th>
-            <th>Driver Fare</th>
-            <th>Money Saved</th>
-            <th>Status</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="expenseTableBody">
-          <!-- Rows populated dynamically by JavaScript from saved rides -->
-        </tbody>
-      </table>
-    </section>
-
-    <!-- Empty State -->
-    <div class="empty-state" id="emptyState">
-      <div class="empty-icon">🚖</div>
-      <h3>No rides yet.</h3>
-      <p>Estimate your first ride to automatically start tracking your transportation expenses.</p>
-      <a href="estimate.html" class="btn-primary">Estimate Fare</a>
-    </div>
-
-    <!-- Monthly Insights Section -->
-    <section class="section-block" id="insightsSection">
-      <h2 class="section-heading">Travel Insights</h2>
-      <div class="insights-grid" id="insightsGrid">
-        <div class="insight-card">
-          <div class="insight-label">Most Expensive Ride</div>
-          <div class="insight-value" id="mostExpensiveRide">--</div>
-        </div>
-        <div class="insight-card">
-          <div class="insight-label">Cheapest Ride</div>
-          <div class="insight-value" id="cheapestRide">--</div>
-        </div>
-        <div class="insight-card">
-          <div class="insight-label">Longest Trip</div>
-          <div class="insight-value" id="longestTrip">--</div>
-        </div>
-        <div class="insight-card">
-          <div class="insight-label">Shortest Trip</div>
-          <div class="insight-value" id="shortestTrip">--</div>
-        </div>
-        <div class="insight-card">
-          <div class="insight-label">Money Saved This Month</div>
-          <div class="insight-value" id="moneySavedThisMonth">₹0</div>
-        </div>
-        <div class="insight-card">
-          <div class="insight-label">Average Daily Spending</div>
-          <div class="insight-value" id="avgDailySpending">₹0</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-block"> 
-        <h2 class="section-heading">Vehicle Usage</h2>
-        <div class="graph-placeholder">
-    <canvas id="vehicleChart"></canvas>
-</div>
-</div>
-    </section>
-
-    <section class="section-block">
-        <h2 class="section-heading">Set Monthly Budget</h2>
-        <div class="budget-input">
-            <input type="number"
-            id="monthlyBudget"
-            placeholder="Enter Monthly Budget">
-            <button id="saveBudgetBtn">Save Budget</button>
-        </div>
-    </section>
-
-    <!-- Budget Progress Section -->
-    <section class="section-block" id="budgetSection">
-      <h2 class="section-heading">Monthly Budget</h2>
-      <div class="budget-card" id="budgetCard">
-        <div class="budget-item">
-          <span class="budget-label">Budget</span>
-          <span class="budget-value" id="budgetAmount">₹0</span>
-        </div>
-        <div class="budget-item">
-          <span class="budget-label">Spent</span>
-          <span class="budget-value" id="budgetSpent">₹0</span>
-        </div>
-        <div class="budget-item">
-          <span class="budget-label">Remaining</span>
-          <span class="budget-value" id="budgetRemaining">₹0</span>
-        </div>
-        <div class="budget-progress-bar">
-          <div class="budget-progress-fill" id="budgetProgressFill" style="width:0%;"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Export Section -->
-    <section class="section-block" id="exportSection">
-      <div class="export-card">
-        <h2 class="section-heading">Export Your Expense Report</h2>
-        <div class="export-buttons">
-          <button type="button" class="btn-export" id="exportCsvBtn">Export CSV</button>
-          <button type="button" class="btn-export" id="exportPdfBtn">Export PDF</button>
-          <button type="button" class="btn-export" id="exportPdfBtn">Clear History</button>
-
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="tracker.js"></script>
-
+  <!-- Footer -->
   <footer>
-    <h2>🚖 FareWise</h2>
-    <p>Travel Smart. Pay Fair.</p>
-    <p>© 2026 FareWise. All Rights Reserved.</p>
+    <div class="footer-logo">
+        <img src="farewise-logo.png" class="footer-img">
+        <h2>FareWise</h2>
+    </div>
+    <p class="footer-tagline">
+        Travel Smart. Pay Fair.
+    </p>
+    <p class="copyright">
+        © 2026 FareWise. All Rights Reserved.
+    </p>
   </footer>
+
+  <!-- JavaScript Files (order matters) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="firebase-init.js"></script>
+  <script src="auth.js"></script>
+  <script src="api.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+  <script src="tracker.js"></script>
 
 </body>
 </html>
