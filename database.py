@@ -1,60 +1,87 @@
 import os
-import sqlite3
 import sys
+import psycopg2
 
-# Absolute path so the DB is found no matter where the app is started from
-DB_NAME = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'farewise.db')
+
+def get_db_connection():
+    """Connect to the Supabase PostgreSQL database."""
+    database_url = os.environ.get("DATABASE_URL")
+
+    if not database_url:
+        raise RuntimeError(
+            "DATABASE_URL is missing. Configure it in your environment."
+        )
+
+    return psycopg2.connect(database_url, sslmode="require")
 
 
 def init_db():
-    conn = sqlite3.connect(DB_NAME)
-    cursor = conn.cursor()
+    """Create the rides table and its user index if they don't exist."""
+    conn = get_db_connection()
 
-    cursor.execute('''
-        CREATE TABLE IF NOT EXISTS rides (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            user_id TEXT,
-            vehicle TEXT NOT NULL,
-            pickup TEXT NOT NULL,
-            destination TEXT NOT NULL,
-            distance REAL NOT NULL,
-            duration INTEGER NOT NULL,
-            estimated_fare INTEGER NOT NULL,
-            quoted_fare INTEGER DEFAULT 0,
-            money_saved INTEGER DEFAULT 0,
-            traffic TEXT,
-            time_of_day TEXT,
-            ride_date TEXT,
-            ride_time TEXT
-        )
-    ''')
+    try:
+        with conn.cursor() as cursor:
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS rides (
+                    id BIGSERIAL PRIMARY KEY,
+                    user_id TEXT,
+                    vehicle TEXT NOT NULL,
+                    pickup TEXT NOT NULL,
+                    destination TEXT NOT NULL,
+                    distance DOUBLE PRECISION NOT NULL,
+                    duration INTEGER NOT NULL,
+                    estimated_fare INTEGER NOT NULL,
+                    quoted_fare INTEGER DEFAULT 0,
+                    money_saved INTEGER DEFAULT 0,
+                    traffic TEXT,
+                    time_of_day TEXT,
+                    ride_date TEXT,
+                    ride_time TEXT
+                )
+            """)
 
-    # Migration: older databases don't have user_id yet
-    columns = [row[1] for row in cursor.execute('PRAGMA table_info(rides)')]
-    if 'user_id' not in columns:
-        cursor.execute('ALTER TABLE rides ADD COLUMN user_id TEXT')
+            cursor.execute("""
+                CREATE INDEX IF NOT EXISTS idx_rides_user
+                ON rides(user_id)
+            """)
 
-    cursor.execute(
-        'CREATE INDEX IF NOT EXISTS idx_rides_user ON rides(user_id)'
-    )
+        conn.commit()
 
-    conn.commit()
-    conn.close()
+    except Exception:
+        conn.rollback()
+        raise
+
+    finally:
+        conn.close()
 
 
 def purge_orphan_rides():
-    """Delete old rides that have no owner (saved before login existed)."""
-    conn = sqlite3.connect(DB_NAME)
-    cursor = conn.cursor()
-    cursor.execute('DELETE FROM rides WHERE user_id IS NULL')
-    removed = cursor.rowcount
-    conn.commit()
-    conn.close()
-    return removed
+    """Delete rides that have no associated user."""
+    conn = get_db_connection()
+
+    try:
+        with conn.cursor() as cursor:
+            cursor.execute(
+                "DELETE FROM rides WHERE user_id IS NULL"
+            )
+            removed = cursor.rowcount
+
+        conn.commit()
+        return removed
+
+    except Exception:
+        conn.rollback()
+        raise
+
+    finally:
+        conn.close()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     init_db()
-    print('FareWise database initialized successfully!')
-    if '--purge-orphans' in sys.argv:
-        print(f'Removed {purge_orphan_rides()} ownerless rides.')
+    print("FareWise PostgreSQL database initialized successfully!")
+
+    if "--purge-orphans" in sys.argv:
+        print(
+            f"Removed {purge_orphan_rides()} ownerless rides."
+        )
