@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700;800&display=swap');
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Manrope',sans-serif;
+}
+body{
+    background:#F5F9FF;
+}
+/* NAVIGATION */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 60px;
+    background:white;
+    box-shadow:0px 3px 15px rgba(0,0,0,.08);
+}
+.logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo-img{
+    width:100px;
+}
+
+.logo-text h2{
+    font-size:32px;
+    font-weight:700;
+    color:#0A3D91;
+    margin:0;
+}
+
+.logo-text p{
+    margin-top:2px;
+    font-size:12px;
+    color:#666;
+    letter-spacing:1px;
+}
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:35px;
+}
+.nav-links a{
+    text-decoration:none;
+    color:#0A3D91;
+    font-size:18px;
+    font-weight:600;
+    transition:.3s;
+}
+.nav-links a:hover{
+    color:#FFB000;
+}
+/* HERO */
+.hero{
+    text-align:center;
+    padding:80px 20px;
+}
+.hero h1{
+    font-size:60px;
+    color:#0A3D91;
+}
+.hero h2{
+    margin-top:20px;
+    color:#444;
+    font-size:32px;
+}
+.hero p{
+    margin-top:30px;
+    font-size:20px;
+    color:#666;
+    width:70%;
+    margin-left:auto;
+    margin-right:auto;
+    line-height:35px;
+}
+.hero-buttons{
+    margin-top:40px;
+}
+.btn{
+    background:#0A3D91;
+    color:white;
+    padding:16px 35px;
+    border-radius:10px;
+    text-decoration:none;
+    margin:10px;
+    font-weight:bold;
+}
+.btn-secondary{
+    background:#FFB000;
+}
+/* STATS */
+.stats{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    margin:80px;
+    flex-wrap:wrap;
+}
+.stat-card{
+    background:white;
+    width:260px;
+    padding:35px;
+    text-align:center;
+    border-radius:15px;
+    box-shadow:0px 5px 20px rgba(0,0,0,.08);
+}
+.stat-card h2{
+    color:#0A3D91;
+    font-size:34px;
+}
+.stat-card p{
+    margin-top:10px;
+}
+.features{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+margin-top:70px;
+}
+.feature-card{
+background:white;
+width:280px;
+padding:35px;
+border-radius:18px;
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+transition:.3s;
+}
+.feature-card:hover{
+transform:translateY(-10px);
+}

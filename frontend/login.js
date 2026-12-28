@@ -2,7 +2,7 @@
 // FAREWISE LOGIN JS (Firebase: Email/Password + Google)
 // ==========================================================
 const GOOGLE_CLIENT_ID =
-    "291070063906-jhebm55mvb5vquuc99hjlps8ifurc4nh.apps.googleusercontent.com";
+    "239506648157-v3lpj4m254borl781becl2k2mciggdhq.apps.googleusercontent.com";
 
 const loginForm = document.getElementById("loginForm");
 const emailInput = document.getElementById("email");
