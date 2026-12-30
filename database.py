@@ -16,7 +16,7 @@ def get_db_connection():
 
 
 def init_db():
-    """Create the rides table and its user index if they don't exist."""
+    """Create the rides and profiles tables if they don't exist."""
     conn = get_db_connection()
 
     try:
@@ -43,6 +43,23 @@ def init_db():
             cursor.execute("""
                 CREATE INDEX IF NOT EXISTS idx_rides_user
                 ON rides(user_id)
+            """)
+
+            # One profile per logged-in user
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS profiles (
+                    user_id TEXT PRIMARY KEY,
+                    full_name TEXT DEFAULT '',
+                    gender TEXT DEFAULT '',
+                    phone TEXT DEFAULT '',
+                    home_address TEXT DEFAULT '',
+                    emergency_name TEXT DEFAULT '',
+                    emergency_phone TEXT DEFAULT '',
+                    emergency_relation TEXT DEFAULT '',
+                    photo TEXT DEFAULT '',
+                    created_at TIMESTAMPTZ DEFAULT now(),
+                    updated_at TIMESTAMPTZ DEFAULT now()
+                )
             """)
 
         conn.commit()
